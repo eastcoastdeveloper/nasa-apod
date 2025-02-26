@@ -1,0 +1,70 @@
+{
+  "hash": "d236d3aa",
+  "configHash": "c726171e",
+  "lockfileHash": "7ebea512",
+  "browserHash": "6414eaed",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "2b89531c",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "50704261",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "b6948184",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "072536cc",
+      "needsInterop": false
+    },
+    "@angular/youtube-player": {
+      "src": "../../../../../../node_modules/@angular/youtube-player/fesm2022/youtube-player.mjs",
+      "file": "@angular_youtube-player.js",
+      "fileHash": "2ef27eb7",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "7cc47537",
+      "needsInterop": false
+    },
+    "rxjs/operators": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/operators/index.js",
+      "file": "rxjs_operators.js",
+      "fileHash": "692f0ff2",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-3NWOPJFI": {
+      "file": "chunk-3NWOPJFI.js"
+    },
+    "chunk-MJX6SSCD": {
+      "file": "chunk-MJX6SSCD.js"
+    },
+    "chunk-72NCZKMN": {
+      "file": "chunk-72NCZKMN.js"
+    },
+    "chunk-CC4FHWGG": {
+      "file": "chunk-CC4FHWGG.js"
+    },
+    "chunk-ADXXLWZ7": {
+      "file": "chunk-ADXXLWZ7.js"
+    },
+    "chunk-BQNPYDZG": {
+      "file": "chunk-BQNPYDZG.js"
+    }
+  }
+}
