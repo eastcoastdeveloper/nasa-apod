@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const environment = {\n  production: false,\n  apiURL: \"https://api.nasa.gov/planetary/apod?api_key=\",\n  key: \"lNDAlgsfTbQIuCybMOJaKKKdz5tEg1XYem5fydJm\"\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}
