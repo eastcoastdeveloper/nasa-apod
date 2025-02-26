@@ -4,9 +4,10 @@ import { GlobalFeaturesService } from "src/app/services/global-features.service"
 import { NasaSearchService } from "../../services/nasa.service";
 
 @Component({
-  selector: "[nasa-photo-body]",
-  templateUrl: "photo-body.component.html",
-  styleUrls: ["photo-body.component.scss"],
+    selector: "[nasa-photo-body]",
+    templateUrl: "photo-body.component.html",
+    styleUrls: ["photo-body.component.scss"],
+    standalone: false
 })
 export class NasaPhotoBodyComponent implements OnInit, AfterViewInit, OnDestroy {
   private unsubscribe$ = new Subject<void>();

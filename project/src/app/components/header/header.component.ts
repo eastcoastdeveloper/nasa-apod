@@ -9,9 +9,10 @@ import { GlobalFeaturesService } from "../../services/global-features.service";
 import { NasaSearchService } from "../../services/nasa.service";
 
 @Component({
-  selector: "nasa-pod-header",
-  templateUrl: "header.component.html",
-  styleUrls: ["header.component.scss"],
+    selector: "nasa-pod-header",
+    templateUrl: "header.component.html",
+    styleUrls: ["header.component.scss"],
+    standalone: false
 })
 export class NasaHeaderComponent implements AfterViewInit, OnDestroy {
   private unsubscribe$ = new Subject<void>();

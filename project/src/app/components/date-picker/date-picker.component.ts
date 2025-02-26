@@ -3,9 +3,10 @@ import { Subject, takeUntil } from "rxjs";
 import { NasaSearchService } from "../../services/nasa.service";
 
 @Component({
-  selector: "[app-calendar]",
-  templateUrl: "./date-picker.component.html",
-  styleUrls: ["./date-picker.component.scss"],
+    selector: "[app-calendar]",
+    templateUrl: "./date-picker.component.html",
+    styleUrls: ["./date-picker.component.scss"],
+    standalone: false
 })
 export class CalendarComponent implements OnInit, OnDestroy {
   private unsubscribe$ = new Subject<void>();
