@@ -493,8 +493,8 @@ import {
   ɵɵviewQuery,
   ɵɵviewQuerySignal
 } from "./chunk-72NCZKMN.js";
-import "./chunk-CC4FHWGG.js";
 import "./chunk-ADXXLWZ7.js";
+import "./chunk-CC4FHWGG.js";
 import "./chunk-BQNPYDZG.js";
 export {
   ANIMATION_MODULE_TYPE,

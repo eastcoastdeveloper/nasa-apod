@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { WindowRef } from '../windowRef';
+import { Injectable } from "@angular/core";
+import { BehaviorSubject } from "rxjs";
+import { WindowRef } from "../windowRef";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class GlobalFeaturesService {
   someWidth: number = window.innerWidth;

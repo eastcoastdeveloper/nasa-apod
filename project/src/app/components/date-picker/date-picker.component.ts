@@ -3,36 +3,22 @@ import { Subject, takeUntil } from "rxjs";
 import { NasaSearchService } from "../../services/nasa.service";
 
 @Component({
-    selector: "[app-calendar]",
-    templateUrl: "./date-picker.component.html",
-    styleUrls: ["./date-picker.component.scss"],
-    standalone: false
+  selector: "[app-calendar]",
+  templateUrl: "./date-picker.component.html",
+  styleUrls: ["./date-picker.component.scss"],
+  standalone: false,
 })
 export class CalendarComponent implements OnInit, OnDestroy {
   private unsubscribe$ = new Subject<void>();
   calendarVisible: boolean = false;
   d: any = new Date();
   weekdays: readonly string[] = ["S", "M", "T", "W", "T", "F", "S"];
-  months: readonly string[] = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
+  months: readonly string[] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   // Endpoint delivers media as far back as 1996
   years: readonly number[] = [
-    1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007,
-    2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019,
-    2020, 2021, 2022, 2023,
+    1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019,
+    2020, 2021, 2022, 2023, 2024, 2025,
   ];
   year: any = this.d.getFullYear();
   monthIndex: any = this.d.getMonth();
@@ -50,11 +36,9 @@ export class CalendarComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.firstLastDays();
     this.updateServiceDate();
-    this._nasa.dataPickerCurrentVal
-      .pipe(takeUntil(this.unsubscribe$))
-      .subscribe((currentVal) => {
-        this.calendarVisible = currentVal;
-      });
+    this._nasa.dataPickerCurrentVal.pipe(takeUntil(this.unsubscribe$)).subscribe((currentVal) => {
+      this.calendarVisible = currentVal;
+    });
   }
 
   // Calculate First/ Last Days of the Month
@@ -65,10 +49,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
     for (let i = 0; i < 42; i++) {
       if (firstDayOfMonth > i) emptyCells++;
       this.daySpan.push({
-        value:
-          i >= firstDayOfMonth && i < emptyCells + lastDayOfMonth
-            ? dayIndex++
-            : null,
+        value: i >= firstDayOfMonth && i < emptyCells + lastDayOfMonth ? dayIndex++ : null,
       });
     }
   }
@@ -109,9 +90,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
 
   // Send Date to Service
   updateServiceDate() {
-    const date = new Date(
-      `${this.year}-${this.monthIndex + 1}-${this.currentDay}`
-    );
+    const date = new Date(`${this.year}-${this.monthIndex + 1}-${this.currentDay}`);
     const timestamp = date.getTime();
     this._nasa.fetchData(timestamp);
   }
@@ -150,8 +129,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
       returnValue = "Calendar Inactive";
     }
     if (this.currentDate > this.selectedDate) {
-      returnValue =
-        this.months[this.monthIndex] + " " + this.currentDay + ", " + this.year;
+      returnValue = this.months[this.monthIndex] + " " + this.currentDay + ", " + this.year;
     }
     if (this.currentDate < this.selectedDate) {
       returnValue = "Future Date";

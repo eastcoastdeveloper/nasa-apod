@@ -1,17 +1,16 @@
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, OnDestroy, OnInit, Output } from "@angular/core";
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from "@angular/core";
 import { Subject, takeUntil } from "rxjs";
 import { GlobalFeaturesService } from "src/app/services/global-features.service";
 import { NasaSearchService } from "../../services/nasa.service";
 
 @Component({
-    selector: "[nasa-photo-body]",
-    templateUrl: "photo-body.component.html",
-    styleUrls: ["photo-body.component.scss"],
-    standalone: false
+  selector: "app-photo-body",
+  templateUrl: "photo-body.component.html",
+  styleUrls: ["photo-body.component.scss"],
+  standalone: false,
 })
-export class NasaPhotoBodyComponent implements OnInit, AfterViewInit, OnDestroy {
+export class NasaPhotoBodyComponent implements OnInit, OnDestroy {
   private unsubscribe$ = new Subject<void>();
-  @Output() outputData = new EventEmitter();
   categoryMenuStatus: boolean | undefined;
   fullExplanation: boolean = false;
   datePickerStatus: boolean | undefined;
@@ -25,34 +24,25 @@ export class NasaPhotoBodyComponent implements OnInit, AfterViewInit, OnDestroy 
   constructor(private _nasa: NasaSearchService, private _cd: ChangeDetectorRef, private _globalFeatures: GlobalFeaturesService) {}
 
   ngOnInit(): void {
-    // YouTube Video Support
-    const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.body.appendChild(tag);
-  }
+    this._nasa.mediaSource$.pipe(takeUntil(this.unsubscribe$)).subscribe((currentVal: any) => {
+      console.log(currentVal);
 
-  ngAfterViewInit() {
-    this._nasa.chosenMedia$.pipe(takeUntil(this.unsubscribe$)).subscribe((currentVal: any) => {
-      // Null Check
-      if (currentVal) {
-        this.explanation = currentVal.explanation;
-        this.backgroundImage = currentVal.url;
-        this.mediaType = currentVal.media_type;
-        this.mediaType === "video" ? this.createURL(currentVal) : "";
-        Object.keys(currentVal).length > 0 ? this.result.push(currentVal) : "";
-      }
+      this.explanation = currentVal.explanation;
+      this.backgroundImage = currentVal.url;
+      this.mediaType = currentVal.media_type;
+      this.mediaType === "video" ? this.createURL(currentVal) : "";
+      Object.keys(currentVal).length > 0 ? this.result.push(currentVal) : "";
+      console.log(this.backgroundImage);
     });
 
     this._nasa.dataPickerCurrentVal.pipe(takeUntil(this.unsubscribe$)).subscribe((currentVal) => {
+      console.log(currentVal);
       this.datePickerStatus = currentVal;
-      this.shareData();
     });
 
     this._globalFeatures.categoryNavigationMenu$.pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
       val ? (this.fullExplanation = false) : "";
     });
-
-    this._cd.detectChanges();
   }
 
   createURL(val: any) {
@@ -64,10 +54,6 @@ export class NasaPhotoBodyComponent implements OnInit, AfterViewInit, OnDestroy 
 
   getUrl() {
     return "url('" + this.backgroundImage + "')";
-  }
-
-  shareData() {
-    this.outputData.emit(this.result);
   }
 
   closeCalendar() {

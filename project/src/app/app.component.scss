@@ -2,11 +2,12 @@
 
 #nasa-pod {
   background-color: $oceanBlue;
+  border: 1px solid black;
   border-radius: 6px;
   height: calc(100vh - 15px);
   margin: 0 auto;
-  max-width: 900px;
-  max-height: 700px;
+  max-width: 1000px;
+  // max-height: 700px;
 
   main {
     height: calc(100% - 60px);
@@ -97,6 +98,7 @@
 
 @media screen and (max-width: 1100px) {
   #nasa-pod {
+    max-width: unset;
     main {
       grid-template-areas:
         "search"
@@ -141,6 +143,12 @@
     }
   }
 }
+
+// @media screen and (max-width: 900px) {
+//   #nasa-pod {
+//     max-width: unset;
+//   }
+// }
 
 @media screen and (max-width: 768px) {
   #nasa-pod {

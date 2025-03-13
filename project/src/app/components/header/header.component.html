@@ -1,4 +1,4 @@
 <header>
-  <p>{{ title }}</p>
-  <p>{{ months[month - 1] + " " + day + ", " + year }}</p>
+  <p>{{ windowWidth > 545 && title ? title : title?.slice(0, 25) + "..." }}</p>
+  <p>{{ fullDate }}</p>
 </header>

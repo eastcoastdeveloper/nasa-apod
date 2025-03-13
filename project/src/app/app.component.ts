@@ -2,10 +2,10 @@ import { Component } from "@angular/core";
 import { NasaSearchService } from "./services/nasa.service";
 
 @Component({
-    selector: "app-root",
-    templateUrl: "./app.component.html",
-    styleUrls: ["./app.component.scss"],
-    standalone: false
+  selector: "app-root",
+  templateUrl: "./app.component.html",
+  styleUrls: ["./app.component.scss"],
+  standalone: false,
 })
 export class AppComponent {
   history!: any[];
@@ -17,8 +17,6 @@ export class AppComponent {
   }
 
   searchResults(e: any) {
-    // See History for Caching
-    console.log(e);
     this.history = e;
   }
 }

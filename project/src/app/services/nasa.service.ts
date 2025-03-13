@@ -9,17 +9,14 @@ import { DateInterface } from "../interfaces/date.interface";
   providedIn: "root",
 })
 export class NasaSearchService implements OnDestroy {
-  // Observables & Variables
-  chosenDate?: DateInterface;
-  result?: any;
-  datePickerStatus: boolean = false;
   private unsubscribe$ = new Subject<void>();
-  private dateSource$ = new BehaviorSubject<DateInterface>(this.chosenDate!);
-  private mediaSource$ = new BehaviorSubject<NasaInterface[]>(this.result);
+  chosenDate?: DateInterface;
+  result: NasaInterface[] = [];
+  datePickerStatus: boolean = false;
+  dateSource$ = new BehaviorSubject<DateInterface>(this.chosenDate!);
+  mediaSource$ = new BehaviorSubject<NasaInterface[]>([]);
   private datePickerSource$ = new BehaviorSubject<boolean>(this.datePickerStatus);
 
-  chosenDateValue$ = this.dateSource$.asObservable();
-  chosenMedia$ = this.mediaSource$.asObservable();
   dataPickerCurrentVal = this.datePickerSource$.asObservable();
 
   constructor(private _http: HttpClient) {}
@@ -29,11 +26,10 @@ export class NasaSearchService implements OnDestroy {
     return newVal;
   }
 
-  private apiUrl = "http://localhost:3000/api/nasa"; // URL to your backend
+  // private apiUrl = "http://localhost:3000/api/nasa";
+  private localUrl = "https://api.nasa.gov/planetary/apod?api_key=lNDAlgsfTbQIuCybMOJaKKKdz5tEg1XYem5fydJm";
 
   fetchData(time: number) {
-    // Extrapolate Date from Timestamp (1691478000000)
-    // Received from Date Picker Component
     const d = new Date(time);
     const year = d.getFullYear();
     const month = d.getMonth() + 1;
@@ -41,13 +37,8 @@ export class NasaSearchService implements OnDestroy {
     const date = `${year}-${month}-${day}`;
     this.dateSource$.next({ year: year, month: month, day: day });
 
-    // Fetch via Environment URL & API Key
     this._http
-      .get<NasaInterface[]>(this.apiUrl, {
-        params: {
-          date: date,
-        },
-      })
+      .get<NasaInterface[]>(`${this.localUrl}&date=${date}`)
       .pipe(
         takeUntil(this.unsubscribe$),
         map((data) => {
@@ -55,11 +46,11 @@ export class NasaSearchService implements OnDestroy {
         })
       )
       .subscribe(() => {
+        console.log(this.result);
         this.mediaSource$.next(this.result);
       });
   }
 
-  // Life Cycle to Kill Subscriptions
   ngOnDestroy(): void {
     this.unsubscribe$.next();
     this.unsubscribe$.complete();
