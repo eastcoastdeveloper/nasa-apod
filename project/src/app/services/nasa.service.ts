@@ -1,9 +1,10 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable, OnDestroy } from "@angular/core";
-import { BehaviorSubject, Subject } from "rxjs";
-import { map, takeUntil } from "rxjs/operators";
+import { BehaviorSubject, Observable, Subject } from "rxjs";
+import { map } from "rxjs/operators";
 import { NasaInterface } from "../interfaces/nasa.interface";
 import { DateInterface } from "../interfaces/date.interface";
+import { Router } from "@angular/router";
 
 @Injectable({
   providedIn: "root",
@@ -11,44 +12,59 @@ import { DateInterface } from "../interfaces/date.interface";
 export class NasaSearchService implements OnDestroy {
   private unsubscribe$ = new Subject<void>();
   chosenDate?: DateInterface;
+  currentRoute?: string;
   result: NasaInterface[] = [];
   datePickerStatus: boolean = false;
-  dateSource$ = new BehaviorSubject<DateInterface>(this.chosenDate!);
-  mediaSource$ = new BehaviorSubject<NasaInterface[]>([]);
   private datePickerSource$ = new BehaviorSubject<boolean>(this.datePickerStatus);
-
+  loadingStatus$ = new BehaviorSubject<boolean>(false);
+  mediaSource$ = new BehaviorSubject<any>([]);
   dataPickerCurrentVal = this.datePickerSource$.asObservable();
+  randomSet$ = new BehaviorSubject<any>([]);
 
-  constructor(private _http: HttpClient) {}
-
-  changeDatePickerVal(newVal: boolean) {
-    this.datePickerSource$.next(newVal);
-    return newVal;
-  }
+  constructor(private _http: HttpClient, private _router: Router) {}
 
   // private apiUrl = "http://localhost:3000/api/nasa";
   private localUrl = "https://api.nasa.gov/planetary/apod?api_key=lNDAlgsfTbQIuCybMOJaKKKdz5tEg1XYem5fydJm";
 
-  fetchData(time: number) {
-    const d = new Date(time);
-    const year = d.getFullYear();
-    const month = d.getMonth() + 1;
-    const day = d.getDate();
+  fetchData(year: number, month: number, day: number): Observable<any> {
+    this.loadingStatus$.next(true);
     const date = `${year}-${month}-${day}`;
-    this.dateSource$.next({ year: year, month: month, day: day });
+    return this._http.get(`${this.localUrl}&date=${date}`).pipe(
+      map((res: any) => {
+        this.mediaSource$.next(res);
+        this.loadingStatus$.next(false);
+        return res;
+      })
+    );
+  }
 
-    this._http
-      .get<NasaInterface[]>(`${this.localUrl}&date=${date}`)
-      .pipe(
-        takeUntil(this.unsubscribe$),
-        map((data) => {
-          this.result = data;
-        })
-      )
-      .subscribe(() => {
-        console.log(this.result);
-        this.mediaSource$.next(this.result);
-      });
+  fetchRandomData(): Observable<any> {
+    return this._http.get(`${this.localUrl}&count=10`).pipe(
+      map((res: any) => {
+        this.checkForVideo(res);
+        return res;
+      })
+    );
+  }
+
+  checkForVideo(res: any) {
+    let index: number = 0;
+    for (let i of res) {
+      index++;
+      if (i.media_type === "video" || i.media_type === "other") {
+        res.splice(index - 1, 1);
+      }
+    }
+    this.randomSet$.next(res);
+  }
+
+  navigateToRoute(month: number, day: number, year: number) {
+    this.currentRoute = this._router.url;
+    this._router.navigate([this.currentRoute], {
+      queryParams: {
+        media: `${month}-${day}-${year}`,
+      },
+    });
   }
 
   ngOnDestroy(): void {
