@@ -1,6 +1,6 @@
 export class NasaInterface {
   copyright?: string;
-  date?: number;
+  date?: string;
   explanation?: string;
   hdurl?: string;
   title?: string;

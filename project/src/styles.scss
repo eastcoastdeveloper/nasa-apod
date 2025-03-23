@@ -1,0 +1,35 @@
+$greyBlack: #313b3f;
+
+html {
+  background-color: white;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+}
+
+.open-menu {
+  right: 0 !important;
+}
+
+.mobile-navigation {
+  position: absolute;
+  width: 200px;
+  height: calc(100% - 47px);
+  background-color: $greyBlack;
+  top: 47px;
+  right: -110%;
+  transition: right 0.5s;
+  padding: 10px 0 0 10px;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+@media screen and (max-width: 600px) {
+  .mobile-navigation {
+    width: 100%;
+    padding-left: 15px;
+  }
+}

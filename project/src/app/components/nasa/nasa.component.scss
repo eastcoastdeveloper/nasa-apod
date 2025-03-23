@@ -1,0 +1,360 @@
+$armyTan: #b9bc8c;
+$ecoGreen: #03bc8c;
+$white: #ffffff;
+$oceanBlue: #03658c;
+$greyBlack: #313b3f;
+$yellowGold: #d9a74a;
+$warningRed: #d0342c;
+$fontFamily: Arial, Helvetica, sans-serif;
+
+#nasa-pod {
+  border: 1px solid $greyBlack;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 100%;
+
+  header {
+    display: grid;
+    grid-template-columns: auto 95px 25px;
+    grid-column-gap: 15px;
+    align-items: center;
+    font: normal 0.9em sans-serif;
+    background-color: $greyBlack;
+    border-top-right-radius: 5px;
+    border-top-left-radius: 5px;
+    color: $yellowGold;
+    padding: 10px 15px;
+    overflow: auto;
+
+    p {
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    p:first-child {
+      float: left;
+    }
+
+    p:last-child {
+      float: right;
+    }
+  }
+
+  main {
+    grid-template-areas: "photo-body search";
+    grid-template-columns: calc(100% - 220px) 200px;
+    height: calc(100% - 36px);
+    margin-top: -1px;
+    background-color: #ffffff;
+    position: relative;
+    display: grid;
+    grid-column-gap: 20px;
+
+    > div:first-child {
+      height: 100%;
+      min-height: 100%;
+
+      .column-one {
+        width: calc(100% - 10px);
+        height: calc(100% - 10px);
+
+        border-radius: 6px;
+        margin: 10px 0 auto 10px;
+        background-repeat: no-repeat;
+        background-size: auto 100%;
+        background-position: center;
+        position: relative;
+
+        .gallery {
+          display: grid;
+          grid-template-rows: auto 100px;
+          grid-row-gap: 10px;
+          height: calc(100% - 10px);
+
+          .active-image {
+            max-width: calc(100% - 200px);
+            margin: auto;
+            img {
+              max-height: 460px;
+              width: 100%;
+              margin: auto;
+              display: block;
+              border: 1px solid $greyBlack;
+              border-radius: 6px;
+            }
+          }
+
+          .thumbs-wrapper {
+            display: grid;
+            grid-column-gap: 10px;
+            overflow-x: auto;
+
+            .thumb {
+              height: 70px;
+              overflow: hidden;
+              border: 1px solid $greyBlack;
+              border-radius: 6px;
+              cursor: pointer;
+              display: flex;
+
+              img {
+                margin: auto;
+                width: 145%;
+              }
+            }
+          }
+        }
+
+        .single-image {
+          max-width: 100%;
+          max-height: 70vh;
+          display: block;
+          margin: 10px auto 0 auto;
+          border-radius: 6px;
+          border: 1px solid $greyBlack;
+          width: 100%;
+          height: max-content;
+        }
+
+        .video {
+          max-width: 770px;
+          width: 100%;
+          display: flex;
+          iframe {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            margin: auto;
+            border: none;
+          }
+          p {
+            font: bold 16px sans-serif;
+            margin: auto;
+            text-align: center;
+          }
+        }
+      }
+    }
+    .column-two {
+      padding: 10px 0 0 0;
+
+      .date-or-randomize {
+        font: normal 14px sans-serif;
+        margin: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, calc(50% - 5px));
+        justify-content: center;
+        grid-column-gap: 10px;
+
+        span {
+          text-align: center;
+          border: 1px solid black;
+          border-radius: 5px;
+          padding: 5px 3px;
+          cursor: pointer;
+        }
+      }
+
+      .sidebar {
+        height: calc(100vh - 215px);
+        overflow-y: auto;
+
+        .description {
+          font: normal 13px sans-serif;
+          line-height: 18px;
+          margin: 10px 0 0 0;
+          padding: 0 10px;
+        }
+      }
+
+      .sidebar-single-image {
+        max-height: calc(100vh - 180px);
+        font: normal 13px/18px sans-serif;
+        overflow-y: auto;
+        margin-top: 10px;
+        padding-right: 10px;
+
+        p {
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+
+.loader {
+  position: absolute;
+  margin: -38.5px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 10px solid $greyBlack;
+  border-top-color: $yellowGold;
+  -webkit-animation: 1s spin linear infinite;
+  animation: 1s spin linear infinite;
+}
+
+.random-option-active {
+  background-color: $yellowGold !important;
+  color: $greyBlack !important;
+  pointer-events: none;
+}
+
+// prettier-ignore
+@-webkit-keyframes spin {
+  from { -webkit-transform: rotate(0deg); transform: rotate(0deg);}
+  to   { -webkit-transform: rotate(360deg); transform: rotate(360deg);}
+}
+// prettier-ignore
+@keyframes spin {
+  from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+@media screen and (max-width: 1025px) {
+  #nasa-pod {
+    margin: 0 20px;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  #nasa-pod {
+    overflow-y: auto;
+    main {
+      grid-template-columns: unset;
+      grid-template-rows: minmax(300px, auto) 170px;
+      grid-template-areas: none;
+      height: auto;
+
+      > div:first-child {
+        .column-one {
+          height: 100%;
+          width: calc(100% - 20px);
+          margin: 10px;
+
+          .date-or-randomize {
+            font: normal 14px sans-serif;
+            margin: 10px 0 0 0;
+            display: grid;
+            justify-content: center;
+            grid-column-gap: 10px;
+
+            .select-date,
+            .randomize {
+              text-align: center;
+              border: 1px solid black;
+              border-radius: 5px;
+              padding: 5px 0;
+              cursor: pointer;
+            }
+          }
+
+          .three-column {
+            grid-template-columns: 100px 105px 95px;
+          }
+
+          .two-column {
+            grid-template-columns: repeat(2, 100px);
+          }
+
+          .video {
+            max-width: 690px;
+            margin: 10px auto 0 auto;
+          }
+
+          .single-image {
+            max-height: calc(100% - 55px);
+            width: auto;
+            max-width: 350px;
+          }
+          .gallery {
+            grid-template-rows: auto 80px min-content;
+            height: calc(100% - 30px);
+            grid-row-gap: 10px;
+            .active-image {
+              img {
+                max-height: 345px;
+                margin: 10px auto;
+              }
+            }
+            p {
+              margin: 0;
+              font: normal 13px sans-serif;
+              line-height: 18px;
+              overflow-y: auto;
+            }
+          }
+        }
+      }
+      .column-two {
+        overflow-y: auto;
+        padding: 0;
+        height: fit-content;
+
+        .sidebar-single-image {
+          padding: 0 10px 10px 10px;
+          p {
+            padding: 0 10px;
+            margin: 0;
+          }
+        }
+      }
+    }
+
+    .gallery-wrapper {
+      grid-template-rows: calc(100% - 140px) 140px;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #nasa-pod {
+    border: none;
+    margin: 0;
+    border-radius: 0;
+    header {
+      border-radius: 0;
+    }
+    main {
+      grid-template-rows: max-content;
+      height: calc(100% - 48.5px);
+      > div:first-child {
+        min-height: unset;
+        height: fit-content;
+        width: 90%;
+        margin: 0 auto;
+        padding: 10px 0;
+        .column-one {
+          height: calc(100% - 20px);
+          margin: 0 auto;
+          .single-image {
+            border: none;
+            border-radius: unset;
+            max-height: 345px;
+            height: auto;
+            width: 100%;
+          }
+          .gallery {
+            .active-image {
+              max-width: none;
+              margin: unset;
+            }
+          }
+        }
+      }
+      .column-two {
+        height: auto;
+        .sidebar-single-image {
+          margin: 0;
+        }
+      }
+    }
+    .gallery-wrapper {
+      grid-template-rows: auto;
+    }
+  }
+}

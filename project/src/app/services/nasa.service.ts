@@ -28,7 +28,7 @@ export class NasaSearchService implements OnDestroy {
 
   fetchData(year: number, month: number, day: number): Observable<any> {
     this.loadingStatus$.next(true);
-    const date = `${year}-${month}-${day}`;
+    const date = `${year}-${month + 1}-${day}`;
     return this._http.get(`${this.localUrl}&date=${date}`).pipe(
       map((res: any) => {
         this.mediaSource$.next(res);
@@ -62,7 +62,7 @@ export class NasaSearchService implements OnDestroy {
     this.currentRoute = this._router.url;
     this._router.navigate([this.currentRoute], {
       queryParams: {
-        media: `${month}-${day}-${year}`,
+        media: `${month + 1}-${day}-${year}`,
       },
     });
   }

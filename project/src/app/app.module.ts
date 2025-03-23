@@ -1,17 +1,19 @@
 import { NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 import { AppComponent } from "./app.component";
-import { CalendarComponent } from "./components/date-picker/date-picker.component";
 import { WindowRef } from "./windowRef";
-import { NasaHeaderComponent } from "./components/header/header.component";
-import { NasaSearchComponent } from "./components/seachbar/search.component";
-import { NasaPhotoBodyComponent } from "./components/photo-body/photo-body.component";
 import { provideHttpClient } from "@angular/common/http";
+import { CommonModule } from "@angular/common";
+import { RouterModule } from "@angular/router";
+import { AppRoutingModule, routerComponents } from "./app-routing.module";
+import { DatePickerComponent } from "./components/date-picker/date-picker.component";
+import { MobileMenuComponent } from "./components/mobile-menu/mobile-menu.component";
+import { MenuItemsComponent } from "./components/menu-items/menu-items.component";
 
 @NgModule({
-  declarations: [AppComponent, CalendarComponent, NasaHeaderComponent, NasaSearchComponent, NasaPhotoBodyComponent],
+  declarations: [AppComponent, routerComponents, DatePickerComponent],
   bootstrap: [AppComponent],
-  imports: [BrowserModule],
+  imports: [CommonModule, BrowserModule, RouterModule, AppRoutingModule, MobileMenuComponent, MenuItemsComponent],
   providers: [WindowRef, provideHttpClient()],
 })
 export class AppModule {}

@@ -1,5 +1,4 @@
 import { Component } from "@angular/core";
-import { NasaSearchService } from "./services/nasa.service";
 
 @Component({
   selector: "app-root",
@@ -7,16 +6,4 @@ import { NasaSearchService } from "./services/nasa.service";
   styleUrls: ["./app.component.scss"],
   standalone: false,
 })
-export class AppComponent {
-  history!: any[];
-
-  constructor(private _nasaSearchService: NasaSearchService) {}
-
-  externalClick() {
-    this._nasaSearchService.changeDatePickerVal(false);
-  }
-
-  searchResults(e: any) {
-    this.history = e;
-  }
-}
+export class AppComponent {}
