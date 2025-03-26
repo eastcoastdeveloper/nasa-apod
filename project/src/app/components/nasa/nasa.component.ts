@@ -1,8 +1,8 @@
 import { DOCUMENT, PlatformLocation } from "@angular/common";
 import { Component, ElementRef, HostListener, Inject, OnInit, ViewChild } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
-import { ActivatedRoute, Router } from "@angular/router";
-import { firstValueFrom, Subject, takeUntil } from "rxjs";
+import { ActivatedRoute, NavigationEnd, NavigationStart, Router } from "@angular/router";
+import { filter, firstValueFrom, fromEvent, Subject, takeUntil } from "rxjs";
 import { NasaInterface } from "src/app/interfaces/nasa.interface";
 import { GlobalFeaturesService } from "src/app/services/global-features.service";
 import { NasaSearchService } from "src/app/services/nasa.service";
@@ -36,6 +36,9 @@ export class NasaComponent implements OnInit {
   randomArray: NasaInterface[] = [];
   activeGalleryIndex: number = 0;
   menuOpen: boolean = false;
+  backButtonMessage: boolean = false;
+
+  private destroy$: Subject<void> = new Subject<void>();
 
   // prettier-ignore
   constructor(
@@ -45,13 +48,13 @@ export class NasaComponent implements OnInit {
     private _globalFeatures: GlobalFeaturesService,
     @Inject(DOCUMENT) private document: Document,
     private _activatedRoute: ActivatedRoute,
-    private _platformLocation: PlatformLocation,
   ) {
     this.windowWidth = window.innerWidth;
-    _platformLocation.onPopState(() => {
-      _router.events.subscribe((val) => {
-        console.log('please use the calendar')
-      })
+    history.pushState(null, '');
+    fromEvent(window, 'popstate').pipe(takeUntil(this.unsubscribe$)).subscribe((_) => {
+      history.pushState(null, '');
+      this.backButtonMessage = true;
+      setTimeout(() => { this.backButtonMessage = false }, 6000);
     });
   }
 
@@ -194,7 +197,6 @@ export class NasaComponent implements OnInit {
   }
 
   updateDate(e: any) {
-    console.log(e);
     const obj = e;
     this.fullDate = obj.date;
     this.mediaType = obj.type;
