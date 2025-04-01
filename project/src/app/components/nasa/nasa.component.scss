@@ -1,18 +1,16 @@
-$armyTan: #b9bc8c;
-$ecoGreen: #03bc8c;
-$white: #ffffff;
-$oceanBlue: #03658c;
-$greyBlack: #313b3f;
-$yellowGold: #d9a74a;
 $warningRed: #d0342c;
 $fontFamily: Arial, Helvetica, sans-serif;
 
+@import "../../styles/colors.scss";
+
 #nasa-pod {
-  border: 1px solid $greyBlack;
+  border: 1px solid $darkBlue;
   position: relative;
   border-radius: 6px;
   overflow: hidden;
-  height: 100%;
+  height: calc(100vh - 125px);
+  max-width: 1000px;
+  margin: 20px auto;
 
   .back-btn-message {
     position: absolute;
@@ -48,14 +46,14 @@ $fontFamily: Arial, Helvetica, sans-serif;
 
   header {
     display: grid;
-    grid-template-columns: auto 95px 25px;
-    grid-column-gap: 15px;
+    grid-template-columns: auto 100px;
+    // grid-column-gap: 15px;
     align-items: center;
     font: normal 0.9em sans-serif;
-    background-color: $greyBlack;
+    background-color: $midnightBlue;
     border-top-right-radius: 5px;
     border-top-left-radius: 5px;
-    color: $yellowGold;
+    color: $white;
     padding: 10px 15px;
     overflow: auto;
 
@@ -71,11 +69,8 @@ $fontFamily: Arial, Helvetica, sans-serif;
 
     p:last-child {
       float: right;
+      text-align: right;
     }
-  }
-
-  .hide-element {
-    opacity: 0;
   }
 
   main {
@@ -103,11 +98,17 @@ $fontFamily: Arial, Helvetica, sans-serif;
         background-position: center;
         position: relative;
 
+        .mediaType-other {
+          font: bold 16px sans-serif;
+          margin: auto;
+          text-align: center;
+        }
+
         .gallery {
           display: grid;
           grid-template-rows: auto 100px;
           grid-row-gap: 10px;
-          height: calc(100% - 10px);
+          height: calc(100vh - 170px);
 
           .active-image {
             max-width: calc(100% - 200px);
@@ -117,7 +118,7 @@ $fontFamily: Arial, Helvetica, sans-serif;
               width: 100%;
               margin: auto;
               display: block;
-              border: 1px solid $greyBlack;
+              border: 1px solid $darkBlue;
               border-radius: 6px;
             }
           }
@@ -130,7 +131,7 @@ $fontFamily: Arial, Helvetica, sans-serif;
             .thumb {
               height: 70px;
               overflow: hidden;
-              border: 1px solid $greyBlack;
+              border: 1px solid $darkBlue;
               border-radius: 6px;
               cursor: pointer;
               display: flex;
@@ -149,8 +150,8 @@ $fontFamily: Arial, Helvetica, sans-serif;
           display: block;
           margin: 10px auto 0 auto;
           border-radius: 6px;
-          border: 1px solid $greyBlack;
-          width: 100%;
+          border: 1px solid $darkBlue;
+          // width: 100%;
           height: max-content;
         }
 
@@ -174,6 +175,11 @@ $fontFamily: Arial, Helvetica, sans-serif;
     }
     .column-two {
       padding: 10px 0 0 0;
+      height: calc(100% - 90px);
+
+      [desktop-single-img-datepicker] {
+        height: calc(100% - 55px);
+      }
 
       .date-or-randomize {
         font: normal 14px sans-serif;
@@ -185,7 +191,9 @@ $fontFamily: Arial, Helvetica, sans-serif;
 
         span {
           text-align: center;
-          border: 1px solid black;
+          background-color: $chevyBlue;
+          color: $white;
+          // border: 1px solid black;
           border-radius: 5px;
           padding: 5px 3px;
           cursor: pointer;
@@ -193,7 +201,7 @@ $fontFamily: Arial, Helvetica, sans-serif;
       }
 
       .sidebar {
-        height: calc(100vh - 215px);
+        height: calc(100vh - 225px);
         overflow-y: auto;
 
         .description {
@@ -205,7 +213,7 @@ $fontFamily: Arial, Helvetica, sans-serif;
       }
 
       .sidebar-single-image {
-        max-height: calc(100vh - 180px);
+        max-height: calc(100vh - 280px);
         font: normal 13px/18px sans-serif;
         overflow-y: auto;
         margin-top: 10px;
@@ -229,15 +237,15 @@ $fontFamily: Arial, Helvetica, sans-serif;
   height: 75px;
   border-radius: 50%;
   background-color: transparent;
-  border: 10px solid $greyBlack;
-  border-top-color: $yellowGold;
+  border: 10px solid $darkBlue;
+  border-top-color: $skyBlue;
   -webkit-animation: 1s spin linear infinite;
   animation: 1s spin linear infinite;
 }
 
 .random-option-active {
-  background-color: $yellowGold !important;
-  color: $greyBlack !important;
+  background-color: $darkBlue !important;
+  // color: $white !important;
   pointer-events: none;
 }
 
@@ -254,18 +262,19 @@ $fontFamily: Arial, Helvetica, sans-serif;
 
 @media screen and (max-width: 1025px) {
   #nasa-pod {
-    margin: 0 20px;
+    margin: 20px;
   }
 }
 
 @media screen and (max-width: 1000px) {
   #nasa-pod {
     overflow-y: auto;
+    background-color: $white;
     main {
       grid-template-columns: unset;
-      grid-template-rows: minmax(300px, auto) 170px;
+      // grid-template-rows: minmax(300px, auto) 170px;
       grid-template-areas: none;
-      height: auto;
+      // height: auto;
 
       > div:first-child {
         .column-one {
@@ -273,8 +282,17 @@ $fontFamily: Arial, Helvetica, sans-serif;
           width: calc(100% - 20px);
           margin: 10px;
 
+          .mediaType-other {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: max-content;
+          }
+
           .date-or-randomize {
             font: normal 14px sans-serif;
+            color: $white;
             margin: 10px 0 0 0;
             display: grid;
             justify-content: center;
@@ -283,7 +301,8 @@ $fontFamily: Arial, Helvetica, sans-serif;
             .select-date,
             .randomize {
               text-align: center;
-              border: 1px solid black;
+              // border: 1px solid black;
+              background-color: $chevyBlue;
               border-radius: 5px;
               padding: 5px 0;
               cursor: pointer;
@@ -306,11 +325,11 @@ $fontFamily: Arial, Helvetica, sans-serif;
           .single-image {
             max-height: calc(100% - 55px);
             width: auto;
-            max-width: 350px;
+            // max-width: 350px;
           }
           .gallery {
             grid-template-rows: auto 80px min-content;
-            height: calc(100% - 30px);
+            height: calc(100vh - 110px);
             grid-row-gap: 10px;
             .active-image {
               img {
@@ -323,6 +342,7 @@ $fontFamily: Arial, Helvetica, sans-serif;
               font: normal 13px sans-serif;
               line-height: 18px;
               overflow-y: auto;
+              padding-bottom: 10px;
             }
           }
         }
@@ -342,9 +362,9 @@ $fontFamily: Arial, Helvetica, sans-serif;
       }
     }
 
-    .gallery-wrapper {
-      grid-template-rows: calc(100% - 140px) 140px;
-    }
+    // .gallery-wrapper {
+    //   grid-template-rows: calc(100% - 140px) 140px;
+    // }
   }
 }
 
@@ -353,12 +373,14 @@ $fontFamily: Arial, Helvetica, sans-serif;
     border: none;
     margin: 0;
     border-radius: 0;
+    height: calc(100vh - 35px);
+    background-color: $white;
     header {
       border-radius: 0;
     }
     main {
       grid-template-rows: max-content;
-      height: calc(100% - 48.5px);
+      height: auto;
       > div:first-child {
         min-height: unset;
         height: fit-content;

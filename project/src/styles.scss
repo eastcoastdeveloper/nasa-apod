@@ -1,7 +1,7 @@
-$greyBlack: #313b3f;
+@use "./app/styles/colors.scss" as vars;
 
 html {
-  background-color: white;
+  background-color: vars.$white;
   height: 100%;
 }
 
@@ -18,13 +18,19 @@ body {
   position: absolute;
   width: 200px;
   height: calc(100% - 47px);
-  background-color: $greyBlack;
+  background-color: vars.$darkBlue;
   top: 47px;
   right: -110%;
   transition: right 0.5s;
   padding: 10px 0 0 10px;
   box-sizing: border-box;
   z-index: 1;
+}
+
+.accordion {
+  header {
+    cursor: pointer;
+  }
 }
 
 @media screen and (max-width: 600px) {

@@ -1,0 +1,158 @@
+@use "../../styles/colors.scss" as vars;
+
+#services {
+  margin: 25px 0 0 0;
+
+  [select-service] {
+    display: flex;
+    justify-content: center;
+    grid-column-gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  [layout-buttons] {
+    display: grid;
+    grid-column-gap: 10px;
+    grid-template-columns: repeat(4, auto);
+    max-width: fit-content;
+    margin: 0 auto 15px auto;
+  }
+
+  button {
+    font: normal 0.9em sans-serif;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    padding: 4px 8px;
+    background-color: vars.$chevyBlue;
+    color: vars.$white;
+    border-radius: 4px;
+    transition: all 0.5s;
+  }
+  button:hover,
+  .active {
+    background-color: vars.$darkBlue;
+    color: vars.$white;
+  }
+
+  h1 {
+    font: bold 1.4em sans-serif;
+    text-align: center;
+    color: vars.$darkBlue;
+    margin: 0;
+  }
+
+  .simple {
+    display: grid;
+    grid-template-columns: repeat(4, 175px);
+    margin: 0 auto;
+    grid-gap: 20px;
+    justify-content: center;
+    text-align: center;
+    > div {
+      border: 1px solid vars.$darkBlue;
+      background-color: vars.$white;
+      cursor: pointer;
+      border-radius: 6px;
+      h3 {
+        font: normal 1em sans-serif;
+        background-color: vars.$midnightBlue;
+        color: vars.$white;
+        margin: 0 0 10px 0;
+        padding: 5px 0;
+      }
+      [item-wrapper] {
+        margin: 0 auto 5px auto;
+        width: 80px;
+        svg {
+          width: 100%;
+        }
+      }
+    }
+
+    > div:nth-child(10) {
+      grid-column: auto / span 2;
+    }
+  }
+
+  .descriptive {
+    max-width: 750px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+
+    [service-item]:not(:last-child) {
+      margin-bottom: 25px;
+    }
+
+    [service-item] {
+      border: 1px solid vars.$darkBlue;
+      border-radius: 5px;
+      overflow: hidden;
+      background-color: vars.$white;
+    }
+  }
+
+  .accordion {
+    max-width: 750px;
+    margin: 0 auto 20px auto;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid vars.$darkBlue;
+
+    section:not(:last-child) {
+      background-color: vars.$white;
+      > div {
+        border-bottom: 1px solid vars.$darkBlue;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #services {
+    margin: 25px 20px 0 20px;
+
+    .simple {
+      grid-template-columns: repeat(3, 170px);
+      margin: 0 auto 20px 0;
+      grid-gap: 10px;
+    }
+  }
+}
+
+@media screen and (max-width: 570px) {
+  #services {
+    .simple {
+      grid-template-columns: repeat(2, calc(50% - 5px));
+
+      > div:nth-child(10) {
+        grid-column: unset;
+      }
+
+      > div:nth-child(11) {
+        grid-column: auto / span 2;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 400px) {
+  #services {
+    .simple {
+      display: block;
+
+      > div:nth-child(10) {
+        grid-column: unset;
+      }
+
+      > div:nth-child(11) {
+        grid-column: unset;
+      }
+
+      > div:not(:last-child) {
+        margin-bottom: 20px;
+      }
+    }
+  }
+}

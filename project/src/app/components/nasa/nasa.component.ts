@@ -35,10 +35,10 @@ export class NasaComponent implements OnInit {
   videoError: boolean = false;
   randomArray: NasaInterface[] = [];
   activeGalleryIndex: number = 0;
-  menuOpen: boolean = false;
+  // menuOpen: boolean = false;
   backButtonMessage: boolean = false;
 
-  private destroy$: Subject<void> = new Subject<void>();
+  // private destroy$: Subject<void> = new Subject<void>();
 
   // prettier-ignore
   constructor(
@@ -81,7 +81,7 @@ export class NasaComponent implements OnInit {
 
     this._nasa.mediaSource$.pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
       if (val.media_type === "image") {
-        this.updateImageURL(val);
+        this.hdUrl = val.url;
       }
       if (val.media_type === "video") {
         this.videoURL = val.url;
@@ -165,14 +165,6 @@ export class NasaComponent implements OnInit {
     this.formatGalleryDate();
   }
 
-  updateImageURL(val: { url: string; explanation: string | undefined }) {
-    const imgReference = this.document.querySelector(".column-one img") as HTMLImageElement;
-    if (imgReference) {
-      imgReference.src = val.url;
-      this.description = val.explanation;
-    }
-  }
-
   invalidVideoURL() {
     if (this.videoURL.endsWith(".html")) {
       this.videoError = true;
@@ -181,9 +173,9 @@ export class NasaComponent implements OnInit {
     }
   }
 
-  toggleMenu(e: any) {
-    this.menuOpen = e;
-  }
+  // toggleMenu(e: any) {
+  //   this.menuOpen = e;
+  // }
 
   fetchAndNavigate() {
     // prettier-ignore
@@ -201,8 +193,12 @@ export class NasaComponent implements OnInit {
     this.fullDate = obj.date;
     this.mediaType = obj.type;
     this.title = obj.title;
+    this.description = obj.description;
     if (this.mediaType === "video") {
-      this.videoURL = obj.videoURL;
+      this.videoURL = obj.asset;
+    }
+    if (this.mediaType === "image") {
+      this.hdUrl = obj.asset;
     }
   }
 

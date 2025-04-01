@@ -1,6 +1,6 @@
 import {
   withHttpTransferCache
-} from "./chunk-LOH7KWSZ.js";
+} from "./chunk-YYPQSZNY.js";
 import {
   CommonModule,
   DOCUMENT,
@@ -11,7 +11,7 @@ import {
   isPlatformServer,
   parseCookieValue,
   setRootDomAdapter
-} from "./chunk-66FQOEWM.js";
+} from "./chunk-G4NXSPPP.js";
 import {
   APP_ID,
   ApplicationModule,
@@ -70,13 +70,13 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-IC7YGGQN.js";
+} from "./chunk-DZPPZNUY.js";
 import {
   __spreadProps,
   __spreadValues
 } from "./chunk-EIB7IA3J.js";
 
-// node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs
+// ../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs
 var GenericBrowserDomAdapter = class extends DomAdapter {
   supportsDOMEvents = true;
 };
@@ -2017,4 +2017,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-T6JYM5GG.js.map
+//# sourceMappingURL=chunk-CNO2C66U.js.map

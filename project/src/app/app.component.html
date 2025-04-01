@@ -1,14 +1,18 @@
 <div id="apps">
-  <!-- <div class="global-nav">
-    <nav>
-      <span routerLinkActive="active" routerLink="nasa-photo-of-the-day">NASA App</span>
-      <span routerLinkActive="active" routerLink="omdb-app">OMDB App</span>
-      <span routerLinkActive="active" routerLink="countries-metrics">Countries Metrics</span>
-      <span routerLinkActive="active" routerLink="weather-app">Weather App</span>
-    </nav>
-  </div> -->
+  <header *ngIf="windowWidth! > 600">
+    <span>Web Development Unlimited</span>
+    <span>{{ pageTitle }}</span>
+  </header>
+
+  <header *ngIf="windowWidth! < 601 && pageTitle === 'Services'">
+    <span>Web Development Unlimited</span>
+  </header>
 
   <main>
-    <router-outlet></router-outlet>
+    <router-outlet />
   </main>
+
+  <footer>
+    <span>&copy; 2025 Web Development, LLC. All rights reserved.</span>
+  </footer>
 </div>

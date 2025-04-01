@@ -3,6 +3,8 @@ $oceanBlue: #03658c;
 $greyBlack: #313b3f;
 $yellowGold: #d9a74a;
 
+@import "../../styles/colors.scss";
+
 #calendar-component {
   position: relative;
   max-width: 250px;
@@ -46,9 +48,11 @@ $yellowGold: #d9a74a;
         display: flex;
         border: 1px solid transparent;
         cursor: pointer;
+        color: $darkBlue;
 
         .day-value {
           margin: auto;
+          // color: $darkBlue;
         }
       }
     }
@@ -109,6 +113,7 @@ $yellowGold: #d9a74a;
         text-align: center;
         z-index: 1;
         overflow-y: auto;
+        overflow-x: hidden;
         height: 216px;
 
         li {
@@ -141,6 +146,7 @@ $yellowGold: #d9a74a;
       padding: 0;
       grid-column-gap: 13px;
       transform: translateX(-2px);
+      color: $darkBlue;
 
       li {
         list-style-type: none;
@@ -155,7 +161,7 @@ $yellowGold: #d9a74a;
 .current-date {
   background-color: #03658c;
   border-radius: 4px;
-  color: white;
+  color: white !important;
   transform: scale(0.9);
 }
 
@@ -169,8 +175,6 @@ $yellowGold: #d9a74a;
     margin: 0 auto;
     input {
       text-align: center;
-      // border: none;
-      // padding: 5px 0;
       margin: 0;
       width: 100%;
     }
@@ -182,92 +186,3 @@ $yellowGold: #d9a74a;
     }
   }
 }
-
-// @media screen and (max-width: 600px) {
-//   #calendar-component {
-//     .calendar {
-//       top: 50%;
-//       right: unset;
-//       left: 50%;
-//       transform: translate(-50%, calc((100vh / 2) - 200px));
-//     }
-//   }
-// }
-
-/*
-@media screen and (max-width: 700px) {
-  #calendar-component {
-    overflow: hidden;
-    color: $yellowGold;
-    font: normal 14px sans-serif;
-    border-bottom: 1px solid $white;
-    background-color: $greyBlack;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -1px;
-    margin: 0 auto;
-
-    .mobile-date-picker {
-      background-color: $greyBlack;
-      display: grid;
-      grid-template-columns: 115px 90px 95px;
-      margin-bottom: 10px;
-      justify-content: center;
-      > div:first-child {
-        grid-template-columns: 50px 60px;
-      }
-      > div:nth-child(2) {
-        grid-template-columns: 35px 50px;
-      }
-      > div:nth-child(3) {
-        grid-template-columns: 35px 60px;
-      }
-      > div {
-        display: grid;
-        align-items: center;
-
-        .vertical-dial {
-          margin: 0;
-          padding: 0;
-          height: 100%;
-          overflow: hidden;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-
-          .months {
-            height: 30px;
-            width: 55px;
-            overflow-y: auto;
-            scroll-snap-type: y mandatory;
-            scroll-behavior: smooth;
-            background-color: #f0f0f0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            position: relative;
-
-            .month {
-              height: 30px;
-              scroll-snap-align: start;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 1rem;
-              cursor: pointer;
-            }
-
-            .month:last-child {
-              border-bottom: none;
-            }
-            > span:first-child {
-              padding: 5px;
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
-*/

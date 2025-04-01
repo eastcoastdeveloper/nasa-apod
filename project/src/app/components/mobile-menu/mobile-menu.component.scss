@@ -1,10 +1,10 @@
-$yellowGold: #d9a74a;
+@import "../../styles/colors.scss";
 
 .mobile-menu {
   cursor: pointer;
   svg {
     width: 25px;
     height: 25px;
-    fill: $yellowGold;
+    fill: $white;
   }
 }

@@ -4,6 +4,7 @@ import { NasaComponent } from "./components/nasa/nasa.component";
 import { OmdbComponent } from "./components/omdb/omdb.component";
 import { CountriesComponent } from "./components/countries/countries.component";
 import { WeatherComponent } from "./components/weather/weather.component";
+import { ServicesComponent } from "./components/services/services.component";
 
 const routes: Routes = [
   { path: "", redirectTo: "nasa-photo-of-the-day", pathMatch: "full" },
@@ -14,6 +15,10 @@ const routes: Routes = [
   {
     path: "omdb-app",
     component: OmdbComponent,
+  },
+  {
+    path: "services",
+    component: ServicesComponent,
   },
   {
     path: "countries-metrics",
@@ -35,4 +40,4 @@ const routes: Routes = [
 })
 export class AppRoutingModule {}
 
-export const routerComponents = [NasaComponent, OmdbComponent, WeatherComponent, CountriesComponent];
+export const routerComponents = [NasaComponent, OmdbComponent, WeatherComponent, CountriesComponent, ServicesComponent];

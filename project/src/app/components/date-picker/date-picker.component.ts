@@ -31,7 +31,7 @@ export class DatePickerComponent implements OnInit, AfterViewInit {
   daySpan: any[] = [];
   selectedDate?: number;
   currentDate?: number;
-  @Output() date = new EventEmitter<{ date: string; type: string; videoURL: string; title: string }>();
+  @Output() date = new EventEmitter<{ date: string; type: string; asset: string; title: string; description: string }>();
   unsubscribe$ = new Subject<void>();
   dataObject: NasaInterface[] = [];
   windowWidth?: number;
@@ -150,12 +150,13 @@ export class DatePickerComponent implements OnInit, AfterViewInit {
           const title = val.title;
           this._nasaService.mediaSource$.next(this.dataObject);
           this._nasaService.navigateToRoute(this.monthIndex, this.currentDay, this.year);
-          const videoURL = val.url;
+          const url = val.url;
           this.date.emit({
             date: `${this.months[this.monthIndex]} ${this.currentDay}, ${this.year}`,
             type: this.mediaType!,
-            videoURL: videoURL,
+            asset: url,
             title: title,
+            description: val.explanation,
           });
         },
         error: () => {

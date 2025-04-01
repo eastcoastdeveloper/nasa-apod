@@ -1,6 +1,7 @@
 <!-- prettier-ignore -->
 <div id="movies-app" class="element-margin-top" [ngStyle]="{'grid-template-rows': dataArr.length > 0 ? '100px calc(100% - 100px)' : 'unset'}">
-  <div class="mobile-menu"><app-mobile-menu (menuStatus)="toggleMenu($event)"></app-mobile-menu></div>
+  <span class="records-num">{{ windowWidth > 600 ? dataArr.length + " Total Records" : dataArr.length + " Items" }}</span>
+  <!-- <div class="mobile-menu"><app-mobile-menu (menuStatus)="toggleMenu($event)"></app-mobile-menu></div> -->
   <div class="input-fields">
     <h3>Search Movies & TV Titles</h3>
     <div>
@@ -55,12 +56,6 @@
       </table>
     </div>
 
-    <div class="footer" *ngIf="layout === 'inline'">
-      <div class="table-data">
-        <span>{{ dataArr.length + " Total Records" }}</span>
-      </div>
-    </div>
-
     <div class="grid-layout" *ngIf="layout === 'grid'">
       <div class="movie-data-block" *ngFor="let items of dataArr; let i = index" (click)="openLightbox(i)">
         <div class="poster">
@@ -72,6 +67,12 @@
       </div>
     </div>
   </div>
+
+  <!-- <div class="footer" *ngIf="layout === 'inline'">
+    <div class="table-data">
+      <span>{{ dataArr.length + " Total Records" }}</span>
+    </div>
+  </div> -->
 
   <div *ngIf="lightbox" (click)="closeLightbox()" class="bg"></div>
   <section *ngIf="lightbox" class="lightbox">
@@ -107,7 +108,7 @@
   </section>
 
     <!-- Mobile Menu -->
-    <div [ngClass]="{'open-menu':menuOpen}" class="mobile-navigation">
+    <!-- <div [ngClass]="{'open-menu':menuOpen}" class="mobile-navigation">
       <app-menu-items></app-menu-items>
-    </div>
+    </div> -->
 </div>
