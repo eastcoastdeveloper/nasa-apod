@@ -10,6 +10,7 @@ export class ServicesComponent implements OnInit {
   accordionValues: { status: boolean }[] = [];
   openAll: boolean = false;
   layout: string = "simple";
+  slideIndex: number = 0;
 
   ngOnInit(): void {
     for (let i = 0; i < 11; i++) {
@@ -28,7 +29,19 @@ export class ServicesComponent implements OnInit {
     }
   }
 
+  serviceEvent(e: any) {
+    console.log(e);
+  }
+
   switchLayout(val: string) {
     this.layout = val;
+  }
+
+  previousSlide() {
+    this.slideIndex > 0 ? this.slideIndex-- : (this.slideIndex = 10);
+  }
+
+  nextSlide() {
+    this.slideIndex < 10 ? this.slideIndex++ : (this.slideIndex = 0);
   }
 }

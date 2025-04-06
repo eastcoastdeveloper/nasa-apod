@@ -52,12 +52,20 @@ a:hover {
 
 [content] {
   padding: 10px;
+
+  [components-slider] {
+    margin: 10px 0 20px 0;
+  }
 }
 
-[components-slider] {
-  padding: 10px 0px;
+[view-components] {
+  padding: 10px 0;
   text-align: center;
-  margin-top: 10px;
+  grid-template-columns: repeat(3, auto);
+  max-width: 300px;
+  margin: 10px auto 0 auto;
+  grid-column-gap: 20px;
+
   button {
     font: normal 0.9em sans-serif;
     color: vars.$white;

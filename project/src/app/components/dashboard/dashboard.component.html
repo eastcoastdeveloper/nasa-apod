@@ -1,6 +1,6 @@
 <header class="type">
-  <h2>Dashboard</h2>
-  <button type="button">Select Service</button>
+  <h2 (click)="headerClick.emit(5)">Dashboard</h2>
+  <button type="button" (click)="serviceClick.emit('click')">Select Service</button>
 </header>
 <div *ngIf="active" content>
   <p item-description>
@@ -12,7 +12,6 @@
   <ul item-description>
     <li>Graphs & tables that clearly present data</li>
     <li>Widgets display relevant information</li>
-    <li>Interactive elements allow users to explore</li>
     <li>Intuitive features for sorting data</li>
   </ul>
   <div break></div>
@@ -22,6 +21,6 @@
   </p>
   <p item-description>
     If you're looking to organize lots of data, this service is for you. Data would most likely come from an API. APIs enable websites to share
-    information. <a routerLink="['/nasa-photo-of-the-day']">This UI pulls data from NASA via an API.</a>
+    information. <a routerLink="/nasa-photo-of-the-day">This UI pulls data from NASA via an API.</a>
   </p>
 </div>

@@ -1,9 +1,4 @@
-$white: #ffffff;
-$oceanBlue: #03658c;
-$greyBlack: #313b3f;
-$yellowGold: #d9a74a;
-
-@import "../../styles/colors.scss";
+@use "../../styles/colors.scss" as vars;
 
 #calendar-component {
   position: relative;
@@ -12,12 +7,12 @@ $yellowGold: #d9a74a;
 
   input {
     font: normal 14px sans-serif;
-    border: 1px solid $greyBlack;
+    border: 1px solid vars.$darkBlue;
     outline: none;
     padding: 6px 8px;
     border-radius: 5px;
     width: calc(100% - 20px);
-    color: $greyBlack;
+    color: vars.$darkBlue;
     box-sizing: border-box;
     margin: 0 10px;
   }
@@ -26,8 +21,8 @@ $yellowGold: #d9a74a;
     box-shadow: 2px 5px 6px 2px rgba(0, 0, 0, 0.2);
     width: 250px;
     padding-bottom: 15px;
-    border: 1px solid $greyBlack;
-    background-color: white;
+    border: 1px solid vars.$darkBlue;
+    background-color: vars.$white;
     position: absolute;
     right: 0;
     top: 40px;
@@ -48,7 +43,7 @@ $yellowGold: #d9a74a;
         display: flex;
         border: 1px solid transparent;
         cursor: pointer;
-        color: $darkBlue;
+        color: vars.$darkBlue;
 
         .day-value {
           margin: auto;
@@ -61,8 +56,8 @@ $yellowGold: #d9a74a;
   nav {
     font: normal 15px sans-serif;
     display: grid;
-    background-color: $greyBlack;
-    color: #fff;
+    background-color: vars.$darkBlue;
+    color: vars.$white;
     padding: 5px 0 6px 0;
     grid-template-columns: repeat(2, 45px);
     grid-column-gap: 20px;
@@ -77,14 +72,14 @@ $yellowGold: #d9a74a;
     }
 
     .close-calendar {
-      background-color: white;
+      background-color: vars.$white;
       width: 20px;
       height: 20px;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
       right: 5px;
-      color: black;
+      color: vars.$darkBlue;
       border-radius: 4px;
       display: flex;
       cursor: pointer;
@@ -104,7 +99,7 @@ $yellowGold: #d9a74a;
         justify-content: center;
         align-items: center;
         position: absolute;
-        background-color: #457b9d;
+        background-color: vars.$darkBlue;
         padding: 5px;
         top: 13px;
         left: 0;
@@ -124,7 +119,7 @@ $yellowGold: #d9a74a;
           border-radius: 4px;
 
           &:hover {
-            background-color: #03658c;
+            background-color: vars.$chevyBlue;
           }
         }
       }
@@ -146,7 +141,7 @@ $yellowGold: #d9a74a;
       padding: 0;
       grid-column-gap: 13px;
       transform: translateX(-2px);
-      color: $darkBlue;
+      color: vars.$darkBlue;
 
       li {
         list-style-type: none;
@@ -159,15 +154,15 @@ $yellowGold: #d9a74a;
 
 .has-value:hover,
 .current-date {
-  background-color: #03658c;
+  background-color: vars.$chevyBlue;
   border-radius: 4px;
-  color: white !important;
+  color: vars.$white !important;
   transform: scale(0.9);
 }
 
 .future-date {
   background-color: rgb(204, 51, 0);
-  color: white !important;
+  color: vars.$white !important;
 }
 
 @media screen and (max-width: 1000px) {
@@ -182,7 +177,7 @@ $yellowGold: #d9a74a;
     .calendar {
       left: 0;
       transform: translateX(-30%);
-      top: 200px;
+      top: 250px;
     }
   }
 }

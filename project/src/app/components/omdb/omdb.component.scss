@@ -1,18 +1,18 @@
-$armyTan: #b9bc8c;
-$ecoGreen: #03bc8c;
-$white: #ffffff;
-$oceanBlue: #03658c;
-$greyBlack: #313b3f;
-$yellowGold: #d9a74a;
-$warningRed: #d0342c;
+// $armyTan: #b9bc8c;
+// $ecoGreen: #03bc8c;
+// $white: #ffffff;
+// $oceanBlue: #03658c;
+// $greyBlack: #313b3f;
+// $yellowGold: #d9a74a;
+// $warningRed: #d0342c;
 
-@import "../../styles/colors.scss";
+@use "../../styles/colors.scss" as vars;
 
 #movies-app {
   font-family: sans-serif;
-  border: 1px solid $darkBlue;
+  border: 1px solid vars.$darkBlue;
   display: grid;
-  background-color: $midnightBlue;
+  background-color: vars.$midnightBlue;
   border-radius: 6px;
   max-width: 1000px;
   position: relative;
@@ -22,14 +22,14 @@ $warningRed: #d0342c;
 
   .records-num {
     position: absolute;
-    color: white;
+    color: vars.$white;
     font: normal 0.8em sans-serif;
     left: 10px;
     top: 10px;
   }
 
   h3 {
-    color: $white;
+    color: vars.$white;
     font-size: 20px;
   }
 
@@ -52,7 +52,7 @@ $warningRed: #d0342c;
       overflow: hidden;
 
       > div {
-        background-color: $white;
+        background-color: vars.$white;
         height: 4px;
         width: 100%;
       }
@@ -71,7 +71,7 @@ $warningRed: #d0342c;
     }
 
     .grid {
-      background-color: $white;
+      background-color: vars.$white;
       width: 20px;
       height: 18px;
       float: right;
@@ -82,7 +82,7 @@ $warningRed: #d0342c;
 
   .results {
     .table-layout {
-      background-color: $white;
+      background-color: vars.$white;
       border-radius: 6px;
       max-width: 1000px;
       width: calc(100% - 20px);
@@ -103,7 +103,7 @@ $warningRed: #d0342c;
 
     .cinema-group:nth-child(even) {
       margin-bottom: 10px;
-      background-color: $white;
+      background-color: vars.$white;
     }
 
     .cinema-group td:first-child {
@@ -131,9 +131,9 @@ $warningRed: #d0342c;
       text-align: left;
       position: sticky;
       top: 0;
-      background-color: $white;
+      background-color: vars.$white;
       padding: 10px;
-      border-bottom: 1px solid $greyBlack;
+      border-bottom: 1px solid vars.$darkBlue;
     }
 
     td {
@@ -166,9 +166,9 @@ $warningRed: #d0342c;
     }
 
     button {
-      background-color: $chevyBlue;
+      background-color: vars.$chevyBlue;
       border-radius: 4px;
-      color: $white;
+      color: vars.$white;
       padding: 4px 6px 5px 6px;
       font-size: 12px;
       outline: none;
@@ -181,8 +181,8 @@ $warningRed: #d0342c;
 
   .movie-not-found {
     font: normal 12px sans-serif;
-    color: $white;
-    background-color: $warningRed;
+    color: vars.$white;
+    background-color: vars.$warningRed;
     width: 160px;
     padding: 5px 0;
     border-radius: 4px;
@@ -208,7 +208,7 @@ $warningRed: #d0342c;
     grid-auto-rows: max-content;
     grid-gap: 20px;
     max-width: 1000px;
-    background-color: #ffffff;
+    background-color: vars.$white;
     padding: 10px;
     height: calc(100% - 55px);
     margin: 10px auto 0 auto;
@@ -264,7 +264,7 @@ $warningRed: #d0342c;
 
   .movie-poster {
     width: 400px;
-    background-color: $white;
+    background-color: vars.$white;
     padding-top: 25px;
     padding-left: 10px;
 
@@ -284,7 +284,7 @@ $warningRed: #d0342c;
   }
 
   .movie-details {
-    background-color: $white;
+    background-color: vars.$white;
     font-size: 14px;
     font-family: sans-serif;
     line-height: 22px;
@@ -308,7 +308,7 @@ $warningRed: #d0342c;
 
 .close-lightbox {
   position: absolute;
-  background-color: $yellowGold;
+  background-color: vars.$white;
   border-radius: 50%;
   width: 18px;
   height: 18px;
@@ -319,7 +319,7 @@ $warningRed: #d0342c;
 
   span {
     margin: auto;
-    color: white;
+    color: vars.$white;
     transform: translateY(0px);
     font-size: 12px;
     cursor: pointer;
@@ -329,13 +329,13 @@ $warningRed: #d0342c;
 .navigation {
   position: absolute;
   width: 100%;
-  background-color: $oceanBlue;
+  background-color: vars.$chevyBlue;
   padding: 5px 10px;
   bottom: 0;
   box-sizing: border-box;
 
   button {
-    background-color: $white;
+    background-color: vars.$white;
     text-transform: uppercase;
     border: none;
     border-radius: 2px;
@@ -461,7 +461,7 @@ $warningRed: #d0342c;
   .lightbox {
     max-width: none;
     width: calc(100% - 50px);
-    background-color: $white;
+    background-color: vars.$white;
 
     .movie-poster {
       display: none;

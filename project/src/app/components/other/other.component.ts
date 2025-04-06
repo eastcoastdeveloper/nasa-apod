@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 @Component({
   selector: "app-other",
@@ -8,4 +8,6 @@ import { Component, Input } from "@angular/core";
 })
 export class OtherComponent {
   @Input() active: boolean = false;
+  @Output() serviceClick = new EventEmitter<string>();
+  @Output() headerClick = new EventEmitter<number>();
 }

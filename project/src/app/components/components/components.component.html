@@ -1,6 +1,6 @@
 <header class="type">
-  <h2>Components</h2>
-  <button type="button">Select Service</button>
+  <h2 (click)="headerClick.emit(7)">Components</h2>
+  <button type="button" (click)="serviceClick.emit('click')">Select Service</button>
 </header>
 <div *ngIf="active" content>
   <p item-description>
@@ -19,7 +19,19 @@
     <a href="https://conseqta.com/financial-management.html" target="_blank">this image gallery component for instance</a>. It's being used in five
     pages.
   </p>
-  <div components-slider>
-    <button type="button">View Components</button>
+  <div view-components [ngStyle]="{ display: componentSlider ? 'grid' : 'block' }">
+    <button type="button" (click)="previous()" *ngIf="componentSlider">Previous</button>
+    <button type="button" (click)="componentSlider = !componentSlider">{{ componentSlider ? "Hide Components" : "Show Components" }}</button>
+    <button type="button" (click)="next()" *ngIf="componentSlider">Next</button>
+  </div>
+
+  <div *ngIf="componentSlider" components-slider>
+    <div *ngIf="componentIndex === 0"><app-table></app-table></div>
+    <div *ngIf="componentIndex === 1"><app-date-selector></app-date-selector></div>
+    <div *ngIf="componentIndex === 2"><app-countdown></app-countdown></div>
+    <div *ngIf="componentIndex === 3"><app-form-validation></app-form-validation></div>
+    <div *ngIf="componentIndex === 4"><app-line-chart></app-line-chart></div>
+    <div *ngIf="componentIndex === 5"><app-bar-chart></app-bar-chart></div>
+    <div *ngIf="componentIndex === 6"><app-doughnut-chart></app-doughnut-chart></div>
   </div>
 </div>

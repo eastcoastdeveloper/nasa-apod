@@ -1,17 +1,17 @@
 <header class="type">
-  <h2>Enterprise Web Application</h2>
-  <button type="button">Inquire</button>
+  <h2 (click)="headerClick.emit(6)">Enterprise Web Application</h2>
+  <button type="button" (click)="serviceClick.emit('click')">Select Service</button>
 </header>
 <div *ngIf="active" content>
   <p item-description>
-    Enterprise web applications can vary tremendously. The easiest explanation would be a Saas application&mdash;Software as a Service. Saas apps are
-    usually subscription based. They're services consumers use for specific tasks. Things like Salesforce, Dropbox, Slack, etc. While Web Development
-    Unlimited doesn't provide everything in this area, we'd undoubtedly provide the interface and components.
+    Enterprise web applications can vary tremendously. The easiest explanation would be a SaaS application&mdash;Software as a Service. SaaS apps are
+    usually subscription based. Things like Salesforce, Dropbox, Slack, etc. While Web Development Unlimited doesn't provide everything in this area,
+    we'd undoubtedly provide the interface and components.
   </p>
   <p item-description>
     This itemized form of web development is common as these apps are built with teams. Each team provides different areas. We provide the user
     interface and wire it up for realtime data communication. The below link is a sample enterprise web application meant to be used for company
-    financials. It shows where and how revenue is being spent. It took just over two months to build this very large web application.
+    financials. It shows where and how revenue is being spent.
   </p>
   <ul item-description>
     <li>

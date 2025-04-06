@@ -11,6 +11,7 @@
     <button *ngIf="layout === 'accordion'" (click)="toggleAll()">Toggle All</button>
   </div>
 
+  <!-- SIMPLE -->
   <!-- prettier-ignore -->
   <div *ngIf="layout ==='simple'" class="simple">
     <div>
@@ -84,117 +85,57 @@
     </div>
   </div>
 
+  <!-- DESCRIPTIVE -->
   <div *ngIf="layout === 'descriptive'" class="descriptive">
-    <section service-item>
-      <app-web-design [active]="true"></app-web-design>
-    </section>
-
-    <section service-item>
-      <app-five-page-website [active]="true"></app-five-page-website>
-    </section>
-
-    <section service-item>
-      <app-wordpress-website [active]="true"></app-wordpress-website>
-    </section>
-
-    <section service-item>
-      <app-single-page-app [active]="true"></app-single-page-app>
-    </section>
-
-    <section service-item>
-      <app-components [active]="true"></app-components>
-    </section>
-
-    <section service-item>
-      <app-animation [active]="true"></app-animation>
-    </section>
-
-    <section service-item>
-      <app-dashboard [active]="true"></app-dashboard>
-    </section>
-
-    <section service-item>
-      <app-enterprise-web-app [active]="true"></app-enterprise-web-app>
-    </section>
-
-    <section service-item>
-      <app-scripts [active]="true"></app-scripts>
-    </section>
-
-    <section service-item>
-      <app-consulting [active]="true"></app-consulting>
-    </section>
-
-    <section service-item>
-      <app-other [active]="true"></app-other>
-    </section>
+    <section service-item><app-web-design [active]="true"></app-web-design></section>
+    <section service-item><app-five-page-website [active]="true"></app-five-page-website></section>
+    <section service-item><app-wordpress-website [active]="true"></app-wordpress-website></section>
+    <section service-item><app-single-page-app [active]="true"></app-single-page-app></section>
+    <section service-item><app-components [active]="true"></app-components></section>
+    <section service-item><app-animation [active]="true"></app-animation></section>
+    <section service-item><app-dashboard [active]="true"></app-dashboard></section>
+    <section service-item><app-enterprise-web-app [active]="true"></app-enterprise-web-app></section>
+    <section service-item><app-scripts [active]="true"></app-scripts></section>
+    <section service-item><app-consulting [active]="true"></app-consulting></section>
+    <section service-item><app-other [active]="true"></app-other></section>
   </div>
 
+  <!-- ACCORDION -->
+  <!-- prettier-ignore -->
   <div *ngIf="layout === 'accordion'" class="accordion">
-    <section>
-      <div>
-        <app-web-design [active]="accordionValues[0].status" (click)="togglePanel(0)"></app-web-design>
-      </div>
-    </section>
+    <section><div><app-web-design [active]="accordionValues[0].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-web-design></div></section>
+    <section><div><app-five-page-website [active]="accordionValues[1].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-five-page-website></div></section>
+    <section><div><app-wordpress-website [active]="accordionValues[2].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-wordpress-website></div></section>
+    <section><div><app-single-page-app [active]="accordionValues[3].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-single-page-app></div></section>
+    <section><div><app-animation [active]="accordionValues[4].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-animation></div></section>
+    <section><div><app-dashboard [active]="accordionValues[5].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-dashboard></div></section>
+    <section><div><app-enterprise-web-app [active]="accordionValues[6].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-enterprise-web-app></div></section>
+    <section><div><app-components [active]="accordionValues[7].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-components></div></section>
+    <section><div><app-scripts [active]="accordionValues[8].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-scripts></div></section>
+    <section><div><app-consulting [active]="accordionValues[9].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-consulting></div></section>
+    <section><div><app-other [active]="accordionValues[10].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-other></div></section>
+  </div>
 
-    <section>
+  <!-- SLIDER -->
+  <div *ngIf="layout === 'slider'" class="slider">
+    <div class="navigation">
       <div>
-        <app-five-page-website [active]="accordionValues[1].status" (click)="togglePanel(1)"></app-five-page-website>
+        <button type="button" (click)="previousSlide()">Previous</button>
+        <button type="button" (click)="nextSlide()">Next</button>
       </div>
-    </section>
-
-    <section>
-      <div>
-        <app-wordpress-website [active]="accordionValues[2].status" (click)="togglePanel(2)"></app-wordpress-website>
-      </div>
-    </section>
-
-    <section>
-      <div>
-        <app-single-page-app [active]="accordionValues[3].status" (click)="togglePanel(3)"></app-single-page-app>
-      </div>
-    </section>
-
-    <section>
-      <div>
-        <app-animation [active]="accordionValues[4].status" (click)="togglePanel(4)"></app-animation>
-      </div>
-    </section>
-
-    <section>
-      <div>
-        <app-dashboard [active]="accordionValues[5].status" (click)="togglePanel(5)"></app-dashboard>
-      </div>
-    </section>
-
-    <section>
-      <div>
-        <app-enterprise-web-app [active]="accordionValues[6].status" (click)="togglePanel(6)"></app-enterprise-web-app>
-      </div>
-    </section>
-
-    <section>
-      <div>
-        <app-components [active]="accordionValues[7].status" (click)="togglePanel(7)"></app-components>
-      </div>
-    </section>
-
-    <section>
-      <div>
-        <app-scripts [active]="accordionValues[8].status" (click)="togglePanel(8)"></app-scripts>
-      </div>
-    </section>
-
-    <section>
-      <div>
-        <app-consulting [active]="accordionValues[9].status" (click)="togglePanel(9)"></app-consulting>
-      </div>
-    </section>
-
-    <section>
-      <div>
-        <app-other [active]="accordionValues[10].status" (click)="togglePanel(10)"></app-other>
-      </div>
-    </section>
+    </div>
+    <div class="slides">
+      <div *ngIf="slideIndex === 0"><app-web-design [active]="true"></app-web-design></div>
+      <div *ngIf="slideIndex === 1"><app-five-page-website [active]="true"></app-five-page-website></div>
+      <div *ngIf="slideIndex === 2"><app-wordpress-website [active]="true"></app-wordpress-website></div>
+      <div *ngIf="slideIndex === 3"><app-single-page-app [active]="true"></app-single-page-app></div>
+      <div *ngIf="slideIndex === 4"><app-components [active]="true"></app-components></div>
+      <div *ngIf="slideIndex === 5"><app-animation [active]="true"></app-animation></div>
+      <div *ngIf="slideIndex === 6"><app-dashboard [active]="true"></app-dashboard></div>
+      <div *ngIf="slideIndex === 7"><app-enterprise-web-app [active]="true"></app-enterprise-web-app></div>
+      <div *ngIf="slideIndex === 8"><app-scripts [active]="true"></app-scripts></div>
+      <div *ngIf="slideIndex === 9"><app-consulting [active]="true"></app-consulting></div>
+      <div *ngIf="slideIndex === 10"><app-other [active]="true"></app-other></div>
+    </div>
   </div>
 </div>

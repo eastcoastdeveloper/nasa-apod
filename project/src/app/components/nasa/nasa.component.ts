@@ -1,8 +1,7 @@
-import { DOCUMENT, PlatformLocation } from "@angular/common";
-import { Component, ElementRef, HostListener, Inject, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
-import { ActivatedRoute, NavigationEnd, NavigationStart, Router } from "@angular/router";
-import { filter, firstValueFrom, fromEvent, Subject, takeUntil } from "rxjs";
+import { ActivatedRoute, Router } from "@angular/router";
+import { firstValueFrom, fromEvent, Subject, takeUntil } from "rxjs";
 import { NasaInterface } from "src/app/interfaces/nasa.interface";
 import { GlobalFeaturesService } from "src/app/services/global-features.service";
 import { NasaSearchService } from "src/app/services/nasa.service";
@@ -16,7 +15,6 @@ import { NasaSearchService } from "src/app/services/nasa.service";
 export class NasaComponent implements OnInit {
   @ViewChild("mainImage", { static: false }) mainImage?: ElementRef;
   windowWidth!: number;
-  hideMobileDescription: boolean = false;
   private unsubscribe$ = new Subject<void>();
   description?: string;
   loading: boolean = false;
@@ -35,10 +33,7 @@ export class NasaComponent implements OnInit {
   videoError: boolean = false;
   randomArray: NasaInterface[] = [];
   activeGalleryIndex: number = 0;
-  // menuOpen: boolean = false;
   backButtonMessage: boolean = false;
-
-  // private destroy$: Subject<void> = new Subject<void>();
 
   // prettier-ignore
   constructor(
@@ -46,7 +41,6 @@ export class NasaComponent implements OnInit {
     private _router: Router,
     private _sanitizer: DomSanitizer,
     private _globalFeatures: GlobalFeaturesService,
-    @Inject(DOCUMENT) private document: Document,
     private _activatedRoute: ActivatedRoute,
   ) {
     this.windowWidth = window.innerWidth;
@@ -70,10 +64,18 @@ export class NasaComponent implements OnInit {
       this.month = parseInt(month) - 1;
       this.day = parseInt(day);
       this.year = parseInt(year);
-      this.filterDateFromParam();
-    } else {
-      this.fetchAndNavigate();
+      const currentDate = new Date();
+
+      if (this.day > currentDate.getDate() || this.month > currentDate.getMonth() - 1 || this.year > currentDate.getFullYear()) {
+        this.year = currentDate.getFullYear();
+        this.month = currentDate.getMonth();
+        this.day = currentDate.getDate() - 1;
+        this.currentRoute = this._activatedRoute.snapshot.routeConfig?.path;
+        // this.fetchAndNavigate();
+      }
+      // this.fetchAndNavigate();
     }
+    this.fetchAndNavigate();
 
     this._globalFeatures.currentWidth$.pipe(takeUntil(this.unsubscribe$)).subscribe((currentVal) => {
       this.windowWidth = currentVal;
@@ -98,17 +100,6 @@ export class NasaComponent implements OnInit {
     window.addEventListener("popstate", () => {
       history.pushState(null, "", null);
     });
-  }
-
-  extractDateFromUrl(url: string): { month: number; day: number; year: number } | null {
-    const urlObj = new URL(url, "http://localhost:4200/");
-    const mediaParam = urlObj.searchParams.get("media");
-
-    if (mediaParam) {
-      const [month, day, year] = mediaParam.split("-").map(Number);
-      return { month, day, year };
-    }
-    return null;
   }
 
   getTrustedUrl(url: string): SafeResourceUrl {
@@ -173,13 +164,10 @@ export class NasaComponent implements OnInit {
     }
   }
 
-  // toggleMenu(e: any) {
-  //   this.menuOpen = e;
-  // }
-
   fetchAndNavigate() {
     // prettier-ignore
     this._nasa.fetchData(this.year, this.month, this.day).pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
+      console.log(val)
       this.hdUrl = val.hdurl;
       this.title = val.title;
       this.description = val.explanation;

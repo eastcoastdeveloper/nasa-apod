@@ -1,4 +1,4 @@
-<div id="apps">
+<div id="apps" [ngClass]="getCurrentRoute() && windowWidth! < 600 ? 'no-padding' : null">
   <header *ngIf="windowWidth! > 600">
     <span>Web Development Unlimited</span>
     <span>{{ pageTitle }}</span>

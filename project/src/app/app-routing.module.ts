@@ -7,7 +7,7 @@ import { WeatherComponent } from "./components/weather/weather.component";
 import { ServicesComponent } from "./components/services/services.component";
 
 const routes: Routes = [
-  { path: "", redirectTo: "nasa-photo-of-the-day", pathMatch: "full" },
+  { path: "", redirectTo: "services", pathMatch: "full" },
   {
     path: "nasa-photo-of-the-day",
     component: NasaComponent,

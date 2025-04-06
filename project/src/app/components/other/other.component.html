@@ -1,6 +1,6 @@
 <header class="type">
-  <h2>Other</h2>
-  <button type="button">Inquire</button>
+  <h2 (click)="headerClick.emit(10)">Other</h2>
+  <button type="button" (click)="serviceClick.emit('click')">Inquire</button>
 </header>
 <div *ngIf="active" content>
   <p item-description>

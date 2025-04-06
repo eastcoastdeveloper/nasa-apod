@@ -1,10 +1,10 @@
-@import "../../styles/colors.scss";
+@use "../../styles/colors.scss" as vars;
 
 .mobile-menu {
   cursor: pointer;
   svg {
     width: 25px;
     height: 25px;
-    fill: $white;
+    fill: vars.$white;
   }
 }

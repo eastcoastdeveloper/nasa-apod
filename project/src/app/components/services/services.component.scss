@@ -107,6 +107,27 @@
       }
     }
   }
+
+  .slider {
+    max-width: 750px;
+    margin: 0 auto 20px auto;
+    overflow: hidden;
+
+    .slides {
+      border: 1px solid vars.$darkBlue;
+      border-radius: 5px;
+    }
+
+    .navigation {
+      > div {
+        display: grid;
+        grid-template-columns: repeat(2, 100px);
+        grid-column-gap: 15px;
+        justify-content: center;
+        margin-bottom: 15px;
+      }
+    }
+  }
 }
 
 @media screen and (max-width: 768px) {

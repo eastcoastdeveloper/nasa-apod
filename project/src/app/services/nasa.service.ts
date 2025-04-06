@@ -23,13 +23,12 @@ export class NasaSearchService implements OnDestroy {
 
   constructor(private _http: HttpClient, private _router: Router) {}
 
-  // private apiUrl = "http://localhost:3000/api/nasa";
-  private localUrl = "https://api.nasa.gov/planetary/apod?api_key=lNDAlgsfTbQIuCybMOJaKKKdz5tEg1XYem5fydJm";
+  private localUrl = "https://frontenddevelopment.tech/assets/nasa-api-proxy.php";
 
   fetchData(year: number, month: number, day: number): Observable<any> {
     this.loadingStatus$.next(true);
     const date = `${year}-${month + 1}-${day}`;
-    return this._http.get(`${this.localUrl}&date=${date}`).pipe(
+    return this._http.get(`${this.localUrl}?date=${date}`).pipe(
       map((res: any) => {
         this.mediaSource$.next(res);
         this.loadingStatus$.next(false);
@@ -39,7 +38,7 @@ export class NasaSearchService implements OnDestroy {
   }
 
   fetchRandomData(): Observable<any> {
-    return this._http.get(`${this.localUrl}&count=10`).pipe(
+    return this._http.get(`${this.localUrl}?count=10`).pipe(
       map((res: any) => {
         this.checkForVideo(res);
         return res;

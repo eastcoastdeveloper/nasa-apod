@@ -33,6 +33,17 @@ body {
   }
 }
 
+[component-description] {
+  font: bold 1em/22px sans-serif;
+  text-align: center;
+  margin: 0 0 15px 0;
+  color: vars.$darkBlue;
+}
+
+.ngx-pagination .current {
+  background-color: vars.$chevyBlue !important;
+}
+
 @media screen and (max-width: 600px) {
   .mobile-navigation {
     width: 100%;
