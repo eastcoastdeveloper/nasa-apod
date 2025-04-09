@@ -25,12 +25,11 @@ export class AppComponent implements OnInit, OnDestroy {
     this.windowWidth = window.innerWidth;
     _router.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
-        // console.log(_router.url);
         this.currentRoute = _router.url;
         if (_router.url === "/omdb-app") {
           this.pageTitle = "IMDB App";
         }
-        if (_router.url === "/services") {
+        if (_router.url.includes("/services")) {
           this.pageTitle = "Services";
         }
         if (_router.url.includes("nasa-photo-of-the-day")) {

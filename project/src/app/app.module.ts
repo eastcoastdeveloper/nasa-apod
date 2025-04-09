@@ -29,6 +29,9 @@ import { FormsModule } from "@angular/forms";
 import { LineChartComponent } from "./components/line-chart/line-chart.component";
 import { BarChartComponent } from "./components/bar-chart/bar-chart.component";
 import { DoughnutChartComponent } from "./components/doughnut-chart/doughnut-chart.component";
+import { AnimatedCountdownComponent } from "./components/animated-countdown/animated-countdown.component";
+import { CubeComponent } from "./components/cube/cube.component";
+import { SliderComponent } from "./components/slider/slider.component";
 
 @NgModule({
   declarations: [
@@ -53,6 +56,9 @@ import { DoughnutChartComponent } from "./components/doughnut-chart/doughnut-cha
     LineChartComponent,
     DoughnutChartComponent,
     BarChartComponent,
+    AnimatedCountdownComponent,
+    CubeComponent,
+    SliderComponent,
   ],
   bootstrap: [AppComponent],
   imports: [CommonModule, BrowserModule, RouterModule, RouterLink, AppRoutingModule, NgxPaginationModule, FormsModule],

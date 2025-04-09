@@ -24,8 +24,6 @@ export class FormValidationComponent {
     this.lastName = this.form!.value.requiredFields.lastName;
     this.city = this.form!.value.city;
     this.state = this.form!.value.state;
-    console.log(this.form!.value);
-
     this.form!.reset();
   }
 }

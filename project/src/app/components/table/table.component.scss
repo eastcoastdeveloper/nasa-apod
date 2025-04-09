@@ -42,6 +42,12 @@
         border-bottom: 1px solid vars.$darkBlue;
         text-align: left;
         padding-bottom: 5px;
+        cursor: pointer;
+
+        span {
+          display: inline-block;
+          transition: transform 0.25s;
+        }
       }
     }
 

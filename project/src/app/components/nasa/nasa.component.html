@@ -3,7 +3,6 @@
   <header>
     <p>{{ windowWidth > 545 && title ? title : title?.slice(0, 20) + "..." }}</p>
     <p>{{ fullDate }}</p>
-    <!-- <div class="mobile-menu"><app-mobile-menu (menuStatus)="toggleMenu($event)"></app-mobile-menu></div> -->
   </header>
 
   <main [ngClass]="randomize && 1000 > windowWidth ? 'gallery-wrapper': '' ">
@@ -73,10 +72,4 @@
 
   <div *ngIf="loading" class="loader"></div>
 
-  <!-- Mobile Menu -->
-  <!-- <div [ngClass]="{'open-menu':menuOpen}" class="mobile-navigation">
-    <app-menu-items></app-menu-items>
-  </div> -->
-
-  <div *ngIf="backButtonMessage" [ngClass]="{'show-back-btn-message':backButtonMessage}" class="back-btn-message">Please use calendar for navigation.</div>
 </div>

@@ -1,7 +1,8 @@
+import { PlatformLocation } from "@angular/common";
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
-import { ActivatedRoute, Router } from "@angular/router";
-import { firstValueFrom, fromEvent, Subject, takeUntil } from "rxjs";
+import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
+import { filter, firstValueFrom, Subject, takeUntil } from "rxjs";
 import { NasaInterface } from "src/app/interfaces/nasa.interface";
 import { GlobalFeaturesService } from "src/app/services/global-features.service";
 import { NasaSearchService } from "src/app/services/nasa.service";
@@ -33,22 +34,43 @@ export class NasaComponent implements OnInit {
   videoError: boolean = false;
   randomArray: NasaInterface[] = [];
   activeGalleryIndex: number = 0;
-  backButtonMessage: boolean = false;
 
-  // prettier-ignore
   constructor(
     private _nasa: NasaSearchService,
     private _router: Router,
     private _sanitizer: DomSanitizer,
     private _globalFeatures: GlobalFeaturesService,
     private _activatedRoute: ActivatedRoute,
+    private _platformLocation: PlatformLocation
   ) {
     this.windowWidth = window.innerWidth;
-    history.pushState(null, '');
-    fromEvent(window, 'popstate').pipe(takeUntil(this.unsubscribe$)).subscribe((_) => {
-      history.pushState(null, '');
-      this.backButtonMessage = true;
-      setTimeout(() => { this.backButtonMessage = false }, 6000);
+
+    // BACK BUTTON
+    _platformLocation.onPopState(() => {
+      this._router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((val) => {
+        this.extractQueryParams();
+      });
+
+      // prettier-ignore
+      this._nasa.fetchData(this.year, this.month, this.day).pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
+          this.hdUrl = val.hdurl;
+          this.title = val.title;
+          this.description = val.explanation;
+          this.mediaType = val.media_type;
+        });
+    });
+  }
+
+  // GET MONTH, DAY, & YEAR ON BACK BUTTON
+  private extractQueryParams() {
+    this._activatedRoute.queryParams.subscribe((params) => {
+      const media = params["media"];
+      if (media) {
+        const [month, day, year] = media.split("-").map(Number);
+        this.month = month - 1;
+        this.day = day;
+        this.year = year;
+      }
     });
   }
 
@@ -71,9 +93,7 @@ export class NasaComponent implements OnInit {
         this.month = currentDate.getMonth();
         this.day = currentDate.getDate() - 1;
         this.currentRoute = this._activatedRoute.snapshot.routeConfig?.path;
-        // this.fetchAndNavigate();
       }
-      // this.fetchAndNavigate();
     }
     this.fetchAndNavigate();
 
@@ -93,12 +113,6 @@ export class NasaComponent implements OnInit {
 
     this._nasa.loadingStatus$.pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
       this.loading = val;
-    });
-  }
-
-  ngAfterContentChecked() {
-    window.addEventListener("popstate", () => {
-      history.pushState(null, "", null);
     });
   }
 
@@ -167,7 +181,6 @@ export class NasaComponent implements OnInit {
   fetchAndNavigate() {
     // prettier-ignore
     this._nasa.fetchData(this.year, this.month, this.day).pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
-      console.log(val)
       this.hdUrl = val.hdurl;
       this.title = val.title;
       this.description = val.explanation;

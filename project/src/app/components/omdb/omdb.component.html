@@ -1,7 +1,6 @@
 <!-- prettier-ignore -->
 <div id="movies-app" class="element-margin-top" [ngStyle]="{'grid-template-rows': dataArr.length > 0 ? '100px calc(100% - 100px)' : 'unset'}">
   <span class="records-num">{{ windowWidth > 600 ? dataArr.length + " Total Records" : dataArr.length + " Items" }}</span>
-  <!-- <div class="mobile-menu"><app-mobile-menu (menuStatus)="toggleMenu($event)"></app-mobile-menu></div> -->
   <div class="input-fields">
     <h3>Search Movies & TV Titles</h3>
     <div>
@@ -107,8 +106,4 @@
     </div>
   </section>
 
-    <!-- Mobile Menu -->
-    <!-- <div [ngClass]="{'open-menu':menuOpen}" class="mobile-navigation">
-      <app-menu-items></app-menu-items>
-    </div> -->
 </div>

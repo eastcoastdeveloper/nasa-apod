@@ -19,19 +19,23 @@ header {
   background-color: vars.$darkBlue;
   color: vars.$white;
   overflow: auto;
-  padding: 10px 20px;
+  padding: 0 20px;
+  height: 45px;
   width: calc(100% - 40px);
   z-index: 1;
   box-shadow: 2px 2px 4px 2px rgba(0, 0, 0, 0.5);
 
   span {
-    font: normal 1.4em sans-serif;
+    font: normal 20px sans-serif;
+    position: absolute;
+    transform: translateY(-50%);
+    top: 50%;
   }
   span:first-child {
-    float: left;
+    left: 20px;
   }
   span:last-child {
-    float: right;
+    right: 20px;
   }
 }
 

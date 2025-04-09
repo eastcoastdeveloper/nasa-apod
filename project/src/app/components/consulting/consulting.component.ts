@@ -10,4 +10,8 @@ export class ConsultingComponent {
   @Input() active: boolean = false;
   @Output() serviceClick = new EventEmitter<string>();
   @Output() headerClick = new EventEmitter<number>();
+
+  navigateToURL() {
+    location.href = "https://frontenddevelopment.tech/contact/";
+  }
 }

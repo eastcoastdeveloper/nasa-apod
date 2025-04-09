@@ -1,0 +1,25 @@
+@use "../../styles/colors.scss" as vars;
+
+.sale-animation {
+  background-color: vars.$chevyBlue;
+  border-radius: 6px;
+  padding: 10px;
+  border: 1px solid vars.$darkBlue;
+}
+
+.sale {
+  font: bold 5em sans-serif;
+  text-align: center;
+  color: vars.$darkBlue;
+}
+
+.countdown {
+  font-family: "Arial", sans-serif;
+  font-size: 1.25rem;
+  color: vars.$darkBlue;
+  text-align: center;
+}
+
+.countdown span {
+  margin: 0 3px;
+}

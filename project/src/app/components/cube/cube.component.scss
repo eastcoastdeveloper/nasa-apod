@@ -1,0 +1,105 @@
+main {
+  display: flex;
+  height: 400px;
+}
+
+[cube-bg] {
+  margin: 0;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1e1e1e, #343434, #1e1e1e);
+  background-size: 300% 300%;
+  animation: gradientAnimation 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+[cube-bg]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.1)),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.1));
+  background-size: 10px 10px;
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.scene {
+  width: 200px;
+  perspective: 600px;
+  margin: 100px auto;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cubeRotation 7s 4 linear;
+}
+
+.cube__face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 1px solid #ccc;
+  text-align: center;
+  line-height: 200px;
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.cube__face--front {
+  background-color: #0080ff;
+  transform: rotateY(0deg) translateZ(100px);
+}
+
+.cube__face--back {
+  background-color: #007acc;
+  transform: rotateY(180deg) translateZ(100px);
+}
+
+.cube__face--right {
+  background-color: #f7df1e;
+  transform: rotateY(90deg) translateZ(100px);
+}
+
+.cube__face--left {
+  background-color: #1e1e1e;
+  transform: rotateY(-90deg) translateZ(100px);
+}
+
+.cube__face--top {
+  background-color: #0080ff;
+  transform: rotateX(90deg) translateZ(100px);
+}
+
+.cube__face--bottom {
+  background-color: #007acc;
+  transform: rotateX(-90deg) translateZ(100px);
+}
+
+@keyframes cubeRotation {
+  from {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}

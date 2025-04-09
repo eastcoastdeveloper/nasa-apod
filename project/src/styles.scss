@@ -10,23 +10,6 @@ body {
   height: 100%;
 }
 
-.open-menu {
-  right: 0 !important;
-}
-
-.mobile-navigation {
-  position: absolute;
-  width: 200px;
-  height: calc(100% - 47px);
-  background-color: vars.$darkBlue;
-  top: 47px;
-  right: -110%;
-  transition: right 0.5s;
-  padding: 10px 0 0 10px;
-  box-sizing: border-box;
-  z-index: 1;
-}
-
 .accordion {
   header {
     cursor: pointer;
@@ -42,11 +25,4 @@ body {
 
 .ngx-pagination .current {
   background-color: vars.$chevyBlue !important;
-}
-
-@media screen and (max-width: 600px) {
-  .mobile-navigation {
-    width: 100%;
-    padding-left: 15px;
-  }
 }

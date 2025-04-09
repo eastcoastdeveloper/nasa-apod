@@ -3,7 +3,6 @@ import { PreloadAllModules, RouterModule, Routes } from "@angular/router";
 import { NasaComponent } from "./components/nasa/nasa.component";
 import { OmdbComponent } from "./components/omdb/omdb.component";
 import { CountriesComponent } from "./components/countries/countries.component";
-import { WeatherComponent } from "./components/weather/weather.component";
 import { ServicesComponent } from "./components/services/services.component";
 
 const routes: Routes = [
@@ -21,12 +20,12 @@ const routes: Routes = [
     component: ServicesComponent,
   },
   {
-    path: "countries-metrics",
-    component: CountriesComponent,
+    path: "services/:layout",
+    component: ServicesComponent,
   },
   {
-    path: "weather-app",
-    component: WeatherComponent,
+    path: "countries-metrics",
+    component: CountriesComponent,
   },
   {
     path: "**",
@@ -40,4 +39,4 @@ const routes: Routes = [
 })
 export class AppRoutingModule {}
 
-export const routerComponents = [NasaComponent, OmdbComponent, WeatherComponent, CountriesComponent, ServicesComponent];
+export const routerComponents = [NasaComponent, OmdbComponent, CountriesComponent, ServicesComponent];

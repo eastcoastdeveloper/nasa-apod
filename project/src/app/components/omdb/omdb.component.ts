@@ -89,9 +89,9 @@ export class OmdbComponent implements OnInit {
     this.currentMovie > 0 ? this.currentMovie-- : "";
   }
 
-  toggleMenu(e: any) {
-    this.menuOpen = e;
-  }
+  // toggleMenu(e: any) {
+  //   this.menuOpen = e;
+  // }
 
   nextFlick() {
     this.dataArr.length > this.currentMovie ? this.currentMovie++ : "";

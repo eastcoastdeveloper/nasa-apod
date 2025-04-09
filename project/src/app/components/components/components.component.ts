@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { DOCUMENT } from "@angular/common";
+import { Component, EventEmitter, Inject, Input, Output } from "@angular/core";
 
 @Component({
   selector: "app-components",
@@ -8,16 +9,21 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 })
 export class ComponentsComponent {
   @Input() active: boolean = false;
-  @Output() serviceClick = new EventEmitter<string>();
   @Output() headerClick = new EventEmitter<number>();
   componentSlider: boolean = false;
-  componentIndex: number = 4;
+  componentIndex: number = 0;
+
+  constructor(@Inject(DOCUMENT) private _document: Document) {}
+
+  goToURL() {
+    // this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+  }
 
   previous() {
-    this.componentIndex > 0 ? this.componentIndex-- : (this.componentIndex = 6);
+    this.componentIndex > 0 ? this.componentIndex-- : (this.componentIndex = 7);
   }
 
   next() {
-    this.componentIndex < 6 ? this.componentIndex++ : (this.componentIndex = 0);
+    this.componentIndex < 7 ? this.componentIndex++ : (this.componentIndex = 0);
   }
 }

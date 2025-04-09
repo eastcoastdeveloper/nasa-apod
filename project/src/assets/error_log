@@ -1,0 +1,43 @@
+[08-Apr-2025 16:54:52 UTC] Error: API key not found in environment variables
+[08-Apr-2025 16:55:17 UTC] Error: API key not found in environment variables
+[08-Apr-2025 17:00:08 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 20
+[08-Apr-2025 17:00:16 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 20
+[08-Apr-2025 17:00:26 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 20
+[08-Apr-2025 17:01:46 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 19
+[08-Apr-2025 17:02:27 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 19
+[08-Apr-2025 17:02:59 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 19
+[08-Apr-2025 17:03:15 UTC] PHP Parse error:  syntax error, unexpected 'foreach' (T_FOREACH), expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 6
+[08-Apr-2025 17:08:29 UTC] PHP Parse error:  syntax error, unexpected 'foreach' (T_FOREACH), expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 6
+[08-Apr-2025 17:08:56 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 16
+[08-Apr-2025 17:09:18 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 16
+[08-Apr-2025 17:09:33 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 16
+[08-Apr-2025 17:09:46 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 16
+[08-Apr-2025 17:14:04 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 22
+[08-Apr-2025 17:14:38 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 22
+[08-Apr-2025 17:18:05 UTC] PHP Fatal error:  Uncaught TypeError: Return value of loadEnv() must be of the type bool, none returned in /home/fredrick/public_html/nasa/nasa-api-proxy.php:20
+Stack trace:
+#0 /home/fredrick/public_html/nasa/nasa-api-proxy.php(23): loadEnv('.env')
+#1 {main}
+  thrown in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 20
+[08-Apr-2025 17:18:11 UTC] PHP Fatal error:  Uncaught TypeError: Return value of loadEnv() must be of the type bool, none returned in /home/fredrick/public_html/nasa/nasa-api-proxy.php:20
+Stack trace:
+#0 /home/fredrick/public_html/nasa/nasa-api-proxy.php(23): loadEnv('.env')
+#1 {main}
+  thrown in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 20
+[08-Apr-2025 17:18:30 UTC] PHP Fatal error:  Uncaught TypeError: Return value of loadEnv() must be of the type bool, none returned in /home/fredrick/public_html/nasa/nasa-api-proxy.php:20
+Stack trace:
+#0 /home/fredrick/public_html/nasa/nasa-api-proxy.php(23): loadEnv('.env')
+#1 {main}
+  thrown in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 20
+[08-Apr-2025 17:29:19 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 16
+[08-Apr-2025 17:29:38 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 16
+[08-Apr-2025 17:29:54 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 16
+[08-Apr-2025 17:30:52 UTC] PHP Parse error:  syntax error, unexpected '}', expecting ';' in /home/fredrick/public_html/nasa/nasa-api-proxy.php on line 16
+[08-Apr-2025 17:51:01 UTC] Skipped invalid or duplicate environment variable: NASA_API_KEY
+[08-Apr-2025 17:52:34 UTC] Skipped invalid or duplicate environment variable: NASA_API_KEY
+[08-Apr-2025 17:53:04 UTC] Skipped invalid or duplicate environment variable: NASA_API_KEY
+[08-Apr-2025 17:53:04 UTC] Environment variables loaded successfully
+[08-Apr-2025 17:53:04 UTC] Error: API key not found in environment variables
+[08-Apr-2025 17:53:21 UTC] Skipped invalid or duplicate environment variable: NASA_API_KEY
+[08-Apr-2025 17:53:21 UTC] Environment variables loaded successfully
+[08-Apr-2025 17:53:21 UTC] Error: API key not found in environment variables

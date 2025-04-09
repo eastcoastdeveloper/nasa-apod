@@ -1,8 +1,6 @@
 <header class="type">
-  <!-- <h2>Single Page Application</h2>
-  <button type="button">Select Service</button> -->
   <h2 (click)="headerClick.emit(3)">Single Page Application</h2>
-  <button type="button" (click)="serviceClick.emit('click')">Select Service</button>
+  <button type="button" (click)="goToURL()">Select Service</button>
 </header>
 <div *ngIf="active" content>
   <p item-description>

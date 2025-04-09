@@ -23,7 +23,7 @@ export class NasaSearchService implements OnDestroy {
 
   constructor(private _http: HttpClient, private _router: Router) {}
 
-  private localUrl = "https://frontenddevelopment.tech/assets/nasa-api-proxy.php";
+  private localUrl = "https://frontenddevelopment.tech/nasa/nasa-api-proxy.php";
 
   fetchData(year: number, month: number, day: number): Observable<any> {
     this.loadingStatus$.next(true);

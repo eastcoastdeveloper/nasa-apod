@@ -1,6 +1,6 @@
 <header class="type">
   <h2 (click)="headerClick.emit(4)">Animation</h2>
-  <button type="button" (click)="serviceClick.emit('click')">Select Service</button>
+  <button type="button" (click)="goToURL()">Select Service</button>
 </header>
 <div *ngIf="active" content>
   <p item-description>
@@ -12,7 +12,15 @@
     If you need an animated intro on your website, such as
     <a href="https://conseqta.com/" target="_blank">this particle system and reactor sample</a>, this is what you're looking for.
   </p>
-  <div components-slider>
-    <button type="button">View Animations</button>
+
+  <div view-components [ngStyle]="{ display: componentSlider ? 'grid' : 'block' }">
+    <button type="button" (click)="previous()" *ngIf="componentSlider">Previous</button>
+    <button type="button" (click)="componentSlider = !componentSlider">{{ componentSlider ? "Hide Animations" : "Show Animations" }}</button>
+    <button type="button" (click)="next()" *ngIf="componentSlider">Next</button>
+  </div>
+
+  <div *ngIf="componentSlider" components-slider>
+    <div *ngIf="componentIndex === 0"><app-cube></app-cube></div>
+    <div *ngIf="componentIndex === 1"><app-animated-countdown></app-animated-countdown></div>
   </div>
 </div>

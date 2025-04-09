@@ -8,8 +8,8 @@
     <thead>
       <tr>
         <th class="pl-15">Year</th>
-        <th>Make</th>
-        <th>Model</th>
+        <th (click)="sortCarMake()">Make <span [ngStyle]="{ transform: !sortMake ? 'rotate(-180deg)' : null }">&#x25B2;</span></th>
+        <th (click)="sortCarModel()">Model <span [ngStyle]="{ transform: !sortModel ? 'rotate(-180deg)' : null }">&#x25B2;</span></th>
       </tr>
     </thead>
     <tbody>
