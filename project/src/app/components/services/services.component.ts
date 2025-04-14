@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from "@angular/core";
+import { Component, HostListener, Inject, OnInit } from "@angular/core";
 import { ActivatedRoute, NavigationEnd, Params, Router } from "@angular/router";
 import { DOCUMENT, Location } from "@angular/common";
 import { Subscription } from "rxjs";
@@ -16,13 +16,21 @@ export class ServicesComponent implements OnInit {
   layout: string = "simple";
   slideIndex: number = 0;
   currentRoute?: string;
+  windowWidth: number;
 
   constructor(
     private _router: Router,
     private _activatedRoute: ActivatedRoute,
     private _location: Location,
     @Inject(DOCUMENT) private _document: Document
-  ) {}
+  ) {
+    this.windowWidth = window.innerWidth;
+  }
+
+  @HostListener("window:resize", ["$event.target.innerWidth"])
+  onResize(width: number) {
+    this.windowWidth = width;
+  }
 
   ngOnInit(): void {
     this.routeParamsSubscription = this._activatedRoute.params.subscribe((params: Params) => {
@@ -31,7 +39,7 @@ export class ServicesComponent implements OnInit {
 
     window.addEventListener("popstate", this.handleBackButton);
 
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 9; i++) {
       this.accordionValues.push({ status: false });
     }
   }
@@ -47,6 +55,10 @@ export class ServicesComponent implements OnInit {
     }
   }
 
+  navigateToHome() {
+    this._document.location.href = "https://frontenddevelopment.tech/";
+  }
+
   serviceEvent(e: any) {
     console.log(e);
   }
@@ -56,19 +68,19 @@ export class ServicesComponent implements OnInit {
   }
 
   serviceFivePgWebsite() {
-    this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/five-page-website/";
   }
 
   serviceWordpress() {
-    this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/wordpress-website-development/";
   }
 
   serviceSinglePgApp() {
-    this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/single-page-app-website/";
   }
 
   serviceAnimation() {
-    this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/animation/";
   }
 
   serviceDashboard() {
@@ -76,15 +88,15 @@ export class ServicesComponent implements OnInit {
   }
 
   serviceEnterpriseWebApp() {
-    this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/enterprise-web-application/";
   }
 
   serviceComponents() {
-    this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/create-web-components/";
   }
 
   serviceScripts() {
-    this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/scripts/";
   }
 
   navigateToContactPage() {
@@ -97,11 +109,11 @@ export class ServicesComponent implements OnInit {
   }
 
   previousSlide() {
-    this.slideIndex > 0 ? this.slideIndex-- : (this.slideIndex = 10);
+    this.slideIndex > 0 ? this.slideIndex-- : (this.slideIndex = 8);
   }
 
   nextSlide() {
-    this.slideIndex < 10 ? this.slideIndex++ : (this.slideIndex = 0);
+    this.slideIndex < 8 ? this.slideIndex++ : (this.slideIndex = 0);
   }
 
   handleBackButton = () => {

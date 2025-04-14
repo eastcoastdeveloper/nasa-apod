@@ -1,43 +1,45 @@
-<header class="type">
-  <h2 (click)="headerClick.emit(3)">Single Page Application</h2>
+<div header class="type">
+  <h2 (click)="headerClick.emit(2)">{{ windowWidth > 500 ? "Single Page Application" : "Single Page App" }}</h2>
   <button type="button" (click)="goToURL()">Select Service</button>
-</header>
+</div>
 <div *ngIf="active" content>
   <p item-description>
     Single Page Applications (SPAs) are websites that load pages into a "shell" vs navigating to different pages. Clients have been amazed by the
-    speed and performance of SPAs we've built. These sites can operate similar to mobile/ native apps&mdash;highly reactive. There's even a technology
-    used to develop SPAs aptly named, React.
+    speed and performance of SPAs I've built. These sites can operate similar to mobile/ native apps&mdash;highly reactive. Websites
+    <span class="emphasize">such as this one </span>that instantly show and hide things or rapidly transform layouts are indicative of SPAs.
   </p>
   <p item-description>
-    Pages can optionally transition via sliding in, cross fade, etc. They're powerful software running in the browser that'll absolutely WOW
-    customers. In turn, they may just in fact spend more time on your site than they would with a conventional website or content management system
-    such as Wordpress or Wix.
+    Pages can optionally transition via sliding in or cross fade. They're powerful software running in the browser that'll absolutely WOW customers.
+    In turn, they may just in fact spend more time on your site than they would with a conventional website or content management system such as
+    Wordpress or Wix.
   </p>
   <p item-description>
     SPAs give developers tremendous control over every feature and good development has the wherewithal to produce amazing products. Many of which are
     commercial grade web applications. Popular SPAs are Gmail, Google Maps, Facebook, Reddit, Slack, and Spotify.
   </p>
   <p item-description>
-    Other types of websites can be slower, features may be restrictive, and customization can be difficult. SPAs can be hard however to optimize for
-    SEO. Potential use cases for SPAs include but are not limited to the following.
+    Other types of websites can be slower, features may be restrictive, and customization can be difficult. Potential use cases for SPAs include but
+    are not limited to the following.
   </p>
   <ul item-description>
     <li>Internal purposes (intranets)</li>
     <li>Portfolios</li>
-    <li>Sites with traffic via social media & ads</li>
-    <li>Excellent addition to an existing website</li>
-    <li>For advertising & brand awareness</li>
+    <li>Excellent addition to a website</li>
+    <li>For ad campaigns</li>
     <li>Superb for financial websites</li>
     <li>Subscription based services</li>
-    <li>Taking orders & building products</li>
-    <li>An addition to a CMS</li>
-    <li>Any site with a login/ customer profiles</li>
+    <li>Taking orders</li>
+    <li>Multi step processes</li>
+    <li>Extending a CMS</li>
+    <li>Sites with customer profiles</li>
   </ul>
   <div break></div>
-  <p examples>Recently created SPAs:</p>
+  <p examples>SPAs I've Created:</p>
   <ul item-description>
-    <li><a href="https://quarterhorseresource.com/" target="_blank">American Quarter Horse Association</a></li>
-    <li>This website</li>
+    <li><a href="https://quarterhorseresource.com/" target="_blank">American Quarter Horse Ass.</a></li>
+    <li>
+      <a href="https://conseqta-financial-dashboard-web.conseqta.io/" target="_blank">Financial Dashboard</a><span>(takes a moment to load)</span>
+    </li>
     <li><a routerLink="/omdb-app">IMDB Movie Search</a></li>
   </ul>
 </div>

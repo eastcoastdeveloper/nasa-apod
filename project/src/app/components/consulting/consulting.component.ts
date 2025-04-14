@@ -8,7 +8,6 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 })
 export class ConsultingComponent {
   @Input() active: boolean = false;
-  @Output() serviceClick = new EventEmitter<string>();
   @Output() headerClick = new EventEmitter<number>();
 
   navigateToURL() {

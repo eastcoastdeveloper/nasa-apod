@@ -14,7 +14,7 @@ export class AnimationComponent {
   constructor(@Inject(DOCUMENT) private _document: Document) {}
 
   goToURL() {
-    // this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/animation/";
   }
 
   componentSlider: boolean = false;

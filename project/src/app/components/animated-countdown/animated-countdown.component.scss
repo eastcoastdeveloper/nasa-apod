@@ -23,3 +23,22 @@
 .countdown span {
   margin: 0 3px;
 }
+
+@media screen and (max-width: 600px) {
+  .sale {
+    font-size: 3em;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+    max-width: 100px;
+    grid-row-gap: 5px;
+    margin: 10px auto;
+    font-size: 1.5em;
+
+    > span:last-child {
+      grid-column: 1 / 3;
+    }
+  }
+}

@@ -1,9 +1,14 @@
 <div id="services">
+  <header>
+    <span (click)="navigateToHome()">Web Development Unlimited</span>
+    <!-- <span>{{ pageTitle }}</span> -->
+  </header>
+
   <div layout-buttons>
     <a layout-btn [ngClass]="{ btnActive: layout === 'simple' }" (click)="switchLayout('simple')">SIMPLE</a>
     <a layout-btn [ngClass]="{ btnActive: layout === 'descriptive' }" (click)="switchLayout('descriptive')">DESCRIPTIVE</a>
     <a layout-btn [ngClass]="{ btnActive: layout === 'accordion' }" (click)="switchLayout('accordion')">ACCORDION</a>
-    <a layout-btn [ngClass]="{ btnActive: layout === 'slider' }" (click)="switchLayout('slider')">SLIDER</a>
+    <a layout-btn [ngClass]="{ btnActive: layout === 'carousel' }" (click)="switchLayout('carousel')">CAROUSEL</a>
   </div>
 
   <div select-service>
@@ -14,12 +19,14 @@
   <!-- SIMPLE -->
   <!-- prettier-ignore -->
   <div *ngIf="layout ==='simple'" class="simple">
-    <div (click)="serviceWebDesign()">
+    
+    <!-- <div (click)="serviceWebDesign()">
       <h3>Web Design</h3>
       <div item-wrapper>
         <svg id="fi_3159310" enable-background="new 0 0 512.01 512.01" viewBox="0 0 512.01 512.01" xmlns="http://www.w3.org/2000/svg"><g><path d="m447.183 66.584h-6.075c11.58-18.853 7.304-44.164-11.281-57.953-20.025-14.856-48.482-10.074-62.457 10.81l-31.546 47.144h-270.997c-22.275 0-40.397 18.122-40.397 40.397v258.274c0 22.275 18.122 40.397 40.397 40.397h156.914l-11.856 49.797h-25.589c-16.677 0-30.245 13.567-30.245 30.244v6.315h-31.545c-5.523 0-10 4.478-10 10s4.477 10 10 10h266.999c5.523 0 10-4.478 10-10s-4.477-10-10-10h-31.545v-6.315c0-16.677-13.568-30.244-30.245-30.244h-25.589l-11.856-49.797h156.914c22.275 0 40.397-18.122 40.397-40.397v-56.83-201.445c0-22.275-18.122-40.397-40.398-40.397zm-143.282 175.799c-15.635 10.945-44.926-3.932-72.898 10.994-6.825-35.455-2.522-68.8 33.003-76.16 4.591-.957 9.534-1.39 13.742-1.306 12.024 8.921 24.186 17.944 36.176 26.841 5.249 15.268 3.279 30.32-10.023 39.631zm10.078-107.188 28.307 21.002-21.769 26.541c-8.962-6.649-16.666-12.365-25.628-19.015 1.861-2.781 17.389-25.987 19.09-28.528zm70.014-104.631c7.574-11.321 23.021-13.955 33.917-5.87 10.9 8.086 12.852 23.632 4.215 34.163-15.325 18.683-51.759 63.104-67.142 81.859l-29.87-22.162zm-46.034 455.13v6.315h-163.908v-6.315c0-5.648 4.596-10.244 10.245-10.244h143.418c5.649 0 10.245 4.596 10.245 10.244zm-56.393-30.244h-51.122l11.856-49.797h27.41zm186.015-90.194c0 11.247-9.15 20.397-20.397 20.397-15.874 0-364.508 0-382.356 0-11.247 0-20.397-9.15-20.397-20.397v-46.83h28.576c5.523 0 10-4.478 10-10s-4.477-10-10-10h-28.578v-191.445c0-11.247 9.15-20.397 20.397-20.397h257.615c-9.58 14.317-37.529 56.085-46.382 69.314-19.597.177-39.162 7.004-51.97 21.956-17.429 20.345-20.491 52.313-9.101 95.015 1.947 7.302 11.058 9.918 16.571 4.652 25.857-24.707 58.061 2.243 86.9-21.099 17.604-14.25 21.77-36.904 15.132-58.088 8.973-10.94 82.664-100.784 91.658-111.75h21.933c11.247 0 20.397 9.15 20.397 20.397v191.444h-314.574c-5.523 0-10 4.478-10 10s4.477 10 10 10h314.576z"></path><path d="m111.075 298.619c-4.814.984-8.04 5.145-8.04 9.811 0 6.255 5.719 11.045 11.95 9.8 5.537-1.124 8.91-6.46 7.85-11.76-1.113-5.47-6.419-8.926-11.76-7.851z"></path></g></svg>
       </div>
-    </div>
+    </div> -->
+
     <div (click)="serviceFivePgWebsite()">
       <h3>Five Page Website</h3>
       <div item-wrapper>
@@ -47,12 +54,14 @@
         <svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="fi_17290095"><g clip-rule="evenodd" fill="rgb(0,0,0)" fill-rule="evenodd"><path d="m7.56053 5.99852c-.28037.24801-.61397.63592-1.12603 1.23552l-2.30589 2.70005c-.53205.62301-.88453 1.03781-1.11229 1.38441-.21592.3285-.26632.5186-.26632.6815 0 .163.0504.3531.26632.6816.22776.3465.58024.7614 1.11229 1.3844l2.30589 2.7c.51206.5996.84566.9875 1.12603 1.2355.26539.2348.37925.2485.43947.2485s.17408-.0137.43947-.2485c.28037-.248.61397-.6359 1.12603-1.2355l2.3059-2.7c.532-.623.8845-1.0379 1.1123-1.3844.2159-.3285.2663-.5186.2663-.6816 0-.1629-.0504-.353-.2663-.6815-.2278-.3466-.5803-.7614-1.1123-1.38442l-2.3059-2.70004c-.51206-.5996-.84566-.98751-1.12603-1.23552-.26539-.23476-.37925-.24849-.43947-.24849s-.17408.01373-.43947.24849zm-.99385-1.12351c.3929-.34755.84964-.62498 1.43332-.62498s1.04042.27742 1.43332.62498c.36887.32631.77058.79673 1.23838 1.34451l2.3709 2.77617c.4934.57772.9088 1.06411 1.1946 1.49891.3035.4618.5128.94.5128 1.5054s-.2093 1.0436-.5128 1.5054c-.2858.4349-.7012.9212-1.1946 1.499l-2.371 2.7762c-.4677.5477-.86941 1.0181-1.23828 1.3444-.3929.3476-.84964.625-1.43332.625s-1.04042-.2774-1.43332-.625c-.36887-.3263-.77057-.7967-1.23833-1.3445l-2.37091-2.7761c-.49342-.5778-.90882-1.0641-1.19462-1.499-.30351-.4618-.51282-.94-.51282-1.5054s.20931-1.0436.51282-1.5054c.2858-.4348.7012-.92119 1.19462-1.49891l2.33641-2.73578c.01154-.01352.02304-.02698.0345-.0404.46776-.54778.86946-1.0182 1.23833-1.3445z"></path><path d="m12.5319 4.41401c.3237-.25851.7956-.20569 1.0541.11796l3.5402 4.43239c.4719.59078.8682 1.08694 1.1405 1.52934.2892.4699.4833.9476.4833 1.5063s-.1941 1.0364-.4833 1.5063c-.2723.4425-.6686.9386-1.1405 1.5294l-3.5402 4.4324c-.2585.3236-.7304.3765-1.0541.118-.3236-.2586-.3764-.7305-.1179-1.0541l3.5117-4.3969c.5078-.6357.8452-1.0602 1.0635-1.415.2069-.3361.2608-.5389.2608-.7201 0-.1811-.0539-.3839-.2608-.7201-.2183-.3547-.5557-.7792-1.0635-1.41498l-3.5117-4.39683c-.2585-.32366-.2057-.79558.1179-1.05408z"></path><path d="m16.5319 4.41401c.3237-.25851.7956-.20569 1.0541.11796l3.5402 4.43239c.4719.59078.8682 1.08694 1.1405 1.52934.2892.4699.4833.9476.4833 1.5063s-.1941 1.0364-.4833 1.5063c-.2723.4425-.6686.9386-1.1405 1.5294l-3.5402 4.4324c-.2585.3236-.7304.3765-1.0541.118-.3236-.2586-.3764-.7305-.1179-1.0541l3.5117-4.3969c.5078-.6357.8452-1.0602 1.0635-1.415.2069-.3361.2608-.5389.2608-.7201 0-.1811-.0539-.3839-.2608-.7201-.2183-.3547-.5557-.7792-1.0635-1.41498l-3.5117-4.39683c-.2585-.32366-.2057-.79558.1179-1.05408z"></path></g></svg>
       </div>
     </div>
-    <div (click)="serviceDashboard()">
+
+    <!-- <div (click)="serviceDashboard()">
       <h3>Dashboard</h3>
       <div item-wrapper>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" id="fi_6820898"><g id="Icon"><path d="M57,44H55V36a2,2,0,0,0-2-2H51a2,2,0,0,0-2,2v8H48V30a2,2,0,0,0-2-2H44a2,2,0,0,0-2,2V44H41V33a2,2,0,0,0-2-2H37a2,2,0,0,0-2,2V44a1.001,1.001,0,0,1-1-1V27a1,1,0,0,0-2,0V43a3.00328,3.00328,0,0,0,3,3H57a1,1,0,0,0,0-2ZM37,44l-.00146-11H39V44Zm7,0-.00146-14H46V44Zm7,0-.00146-8H53v8ZM46,14a.99974.99974,0,0,1,1-1h9a1,1,0,0,1,0,2H47A.99974.99974,0,0,1,46,14Zm-3,0a1,1,0,1,1,1,1A1,1,0,0,1,43,14Zm3,4a.99974.99974,0,0,1,1-1h9a1,1,0,0,1,0,2H47A.99974.99974,0,0,1,46,18Zm0,4a.99974.99974,0,0,1,1-1h9a1,1,0,0,1,0,2H47A.99974.99974,0,0,1,46,22Zm-3-4a1,1,0,1,1,1,1A1,1,0,0,1,43,18Zm0,4a1,1,0,1,1,1,1A1,1,0,0,1,43,22ZM59,7H9a3.00328,3.00328,0,0,0-3,3V23.05054a3.48313,3.48313,0,0,0,0,6.89892v4.69147A12.98893,12.98893,0,1,0,26.521,50H59a3.00328,3.00328,0,0,0,3-3V10A3.00328,3.00328,0,0,0,59,7ZM5,26.5A1.5,1.5,0,1,1,6.5,28,1.50164,1.50164,0,0,1,5,26.5Zm9,6.55066V43.40228L4.88232,48.31183A10.99121,10.99121,0,0,1,14,33.05066Zm2,0A11.01139,11.01139,0,0,1,25.94934,43H16ZM15,55a10.99542,10.99542,0,0,1-9.16449-4.92914L15.25287,45H25.94934A11.01125,11.01125,0,0,1,15,55Zm45-8a1.001,1.001,0,0,1-1,1H27.36383A12.98034,12.98034,0,0,0,8,33.063V29.64893A3.49523,3.49523,0,0,0,10,26.5a3.45816,3.45816,0,0,0-.35724-1.51135l5.06018-4.49811a3.50541,3.50541,0,0,0,3.14026.2384l4.40674,3.47931a3.49788,3.49788,0,1,0,6.46893-.0708l5.78064-4.77533a3.48861,3.48861,0,1,0-1.24731-1.56274l-5.80481,4.79516a3.50163,3.50163,0,0,0-3.95331.04779l-4.0722-3.215a3.4987,3.4987,0,1,0-6.06318-.41724L8.2948,23.51129c-.09564-.05774-.19348-.11169-.2948-.16022V10A1.001,1.001,0,0,1,9,9H59a1.001,1.001,0,0,1,1,1ZM17.56067,18.56067a1.5,1.5,0,1,1,0-2.12134A1.50174,1.50174,0,0,1,17.56067,18.56067Zm9,8a1.5,1.5,0,1,1,0-2.12134A1.50174,1.50174,0,0,1,26.56067,26.56067Zm8.87866-11.12134a1.5,1.5,0,1,1,0,2.12134A1.50163,1.50163,0,0,1,35.43933,15.43933Z"></path></g></svg>
       </div>
-    </div>
+    </div> -->
+
     <div (click)="serviceEnterpriseWebApp()">
       <h3>Enterprise Web App</h3>
       <div item-wrapper>
@@ -87,13 +96,13 @@
 
   <!-- DESCRIPTIVE -->
   <div *ngIf="layout === 'descriptive'" class="descriptive">
-    <section service-item><app-web-design [active]="true"></app-web-design></section>
+    <!-- <section service-item><app-web-design [active]="true"></app-web-design></section> -->
     <section service-item><app-five-page-website [active]="true"></app-five-page-website></section>
     <section service-item><app-wordpress-website [active]="true"></app-wordpress-website></section>
     <section service-item><app-single-page-app [active]="true"></app-single-page-app></section>
     <section service-item><app-components [active]="true"></app-components></section>
     <section service-item><app-animation [active]="true"></app-animation></section>
-    <section service-item><app-dashboard [active]="true"></app-dashboard></section>
+    <!-- <section service-item><app-dashboard [active]="true"></app-dashboard></section> -->
     <section service-item><app-enterprise-web-app [active]="true"></app-enterprise-web-app></section>
     <section service-item><app-scripts [active]="true"></app-scripts></section>
     <section service-item><app-consulting [active]="true"></app-consulting></section>
@@ -103,21 +112,21 @@
   <!-- ACCORDION -->
   <!-- prettier-ignore -->
   <div *ngIf="layout === 'accordion'" class="accordion">
-    <section><div><app-web-design [active]="accordionValues[0].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-web-design></div></section>
-    <section><div><app-five-page-website [active]="accordionValues[1].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-five-page-website></div></section>
-    <section><div><app-wordpress-website [active]="accordionValues[2].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-wordpress-website></div></section>
-    <section><div><app-single-page-app [active]="accordionValues[3].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-single-page-app></div></section>
-    <section><div><app-animation [active]="accordionValues[4].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-animation></div></section>
-    <section><div><app-dashboard [active]="accordionValues[5].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-dashboard></div></section>
-    <section><div><app-enterprise-web-app [active]="accordionValues[6].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-enterprise-web-app></div></section>
-    <section><div><app-components [active]="accordionValues[7].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-components></div></section>
-    <section><div><app-scripts [active]="accordionValues[8].status" (headerClick)="togglePanel($event)"></app-scripts></div></section>
-    <section><div><app-consulting [active]="accordionValues[9].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-consulting></div></section>
-    <section><div><app-other [active]="accordionValues[10].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-other></div></section>
+    <!-- <section><div><app-web-design [active]="accordionValues[0].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-web-design></div></section> -->
+    <section><div><app-five-page-website [active]="accordionValues[0].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-five-page-website></div></section>
+    <section><div><app-wordpress-website [active]="accordionValues[1].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-wordpress-website></div></section>
+    <section><div><app-single-page-app [active]="accordionValues[2].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-single-page-app></div></section>
+    <section><div><app-animation [active]="accordionValues[3].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-animation></div></section>
+    <!-- <section><div><app-dashboard [active]="accordionValues[5].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-dashboard></div></section> -->
+    <section><div><app-enterprise-web-app [active]="accordionValues[4].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-enterprise-web-app></div></section>
+    <section><div><app-components [active]="accordionValues[5].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-components></div></section>
+    <section><div><app-scripts [active]="accordionValues[6].status" (headerClick)="togglePanel($event)"></app-scripts></div></section>
+    <section><div><app-consulting [active]="accordionValues[7].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-consulting></div></section>
+    <section><div><app-other [active]="accordionValues[8].status" (serviceClick)="serviceEvent($event)" (headerClick)="togglePanel($event)"></app-other></div></section>
   </div>
 
   <!-- SLIDER -->
-  <div *ngIf="layout === 'slider'" class="slider">
+  <div *ngIf="layout === 'carousel'" class="carousel">
     <div class="navigation">
       <div>
         <button type="button" (click)="previousSlide()">Previous</button>
@@ -125,17 +134,21 @@
       </div>
     </div>
     <div class="slides">
-      <div *ngIf="slideIndex === 0"><app-web-design [active]="true"></app-web-design></div>
-      <div *ngIf="slideIndex === 1"><app-five-page-website [active]="true"></app-five-page-website></div>
-      <div *ngIf="slideIndex === 2"><app-wordpress-website [active]="true"></app-wordpress-website></div>
-      <div *ngIf="slideIndex === 3"><app-single-page-app [active]="true"></app-single-page-app></div>
-      <div *ngIf="slideIndex === 4"><app-components [active]="true"></app-components></div>
-      <div *ngIf="slideIndex === 5"><app-animation [active]="true"></app-animation></div>
-      <div *ngIf="slideIndex === 6"><app-dashboard [active]="true"></app-dashboard></div>
-      <div *ngIf="slideIndex === 7"><app-enterprise-web-app [active]="true"></app-enterprise-web-app></div>
-      <div *ngIf="slideIndex === 8"><app-scripts [active]="true"></app-scripts></div>
-      <div *ngIf="slideIndex === 9"><app-consulting [active]="true"></app-consulting></div>
-      <div *ngIf="slideIndex === 10"><app-other [active]="true"></app-other></div>
+      <!-- <div *ngIf="slideIndex === 0"><app-web-design [active]="true"></app-web-design></div> -->
+      <div *ngIf="slideIndex === 0"><app-five-page-website [active]="true"></app-five-page-website></div>
+      <div *ngIf="slideIndex === 1"><app-wordpress-website [active]="true"></app-wordpress-website></div>
+      <div *ngIf="slideIndex === 2"><app-single-page-app [active]="true"></app-single-page-app></div>
+      <div *ngIf="slideIndex === 3"><app-components [active]="true"></app-components></div>
+      <div *ngIf="slideIndex === 4"><app-animation [active]="true"></app-animation></div>
+      <!-- <div *ngIf="slideIndex === 6"><app-dashboard [active]="true"></app-dashboard></div> -->
+      <div *ngIf="slideIndex === 5"><app-enterprise-web-app [active]="true"></app-enterprise-web-app></div>
+      <div *ngIf="slideIndex === 6"><app-scripts [active]="true"></app-scripts></div>
+      <div *ngIf="slideIndex === 7"><app-consulting [active]="true"></app-consulting></div>
+      <div *ngIf="slideIndex === 8"><app-other [active]="true"></app-other></div>
     </div>
   </div>
 </div>
+
+<footer>
+  <span>&copy; 2025 Web Development, LLC. All rights reserved.</span>
+</footer>

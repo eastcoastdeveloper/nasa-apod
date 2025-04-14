@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, HostListener } from "@angular/core";
 import { CarsResponse } from "./cars.interface";
 import { HttpClient } from "@angular/common/http";
 import { tap } from "rxjs/operators";
@@ -14,9 +14,16 @@ export class TableComponent {
   p: any;
   sortMake: boolean = false;
   sortModel: boolean = false;
+  windowWidth: number;
 
   constructor(private _http: HttpClient) {
     this.tableDataReq();
+    this.windowWidth = window.innerWidth;
+  }
+
+  @HostListener("window:resize", ["$event.target.innerWidth"])
+  onResize(width: number) {
+    this.windowWidth = width;
   }
 
   sortCarMake() {

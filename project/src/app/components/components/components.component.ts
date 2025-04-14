@@ -16,7 +16,7 @@ export class ComponentsComponent {
   constructor(@Inject(DOCUMENT) private _document: Document) {}
 
   goToURL() {
-    // this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/create-web-components/";
   }
 
   previous() {

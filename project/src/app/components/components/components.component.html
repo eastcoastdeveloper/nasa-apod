@@ -1,7 +1,7 @@
-<header class="type">
-  <h2 (click)="headerClick.emit(7)">Components</h2>
+<div header class="type">
+  <h2 (click)="headerClick.emit(5)">Components</h2>
   <button type="button" (click)="goToURL()">Select Service</button>
-</header>
+</div>
 <div *ngIf="active" content>
   <p item-description>
     Succinctly, components are small things that do big stuff. Components are features that seamlessly integrate into almost any website setup. They
@@ -16,8 +16,8 @@
   <p item-description>
     The premise behind components in the world of web development, is reusable code. So, the same feature can be used multiple times throughout a
     website but contain different information. Take
-    <a href="https://conseqta.com/financial-management.html" target="_blank">this image gallery component for instance</a>. It's being used in five
-    pages.
+    <a href="https://conseqta.com/financial-management.html" target="_blank">this image gallery and mobile accordion component for instance</a>. It's
+    being used in five pages. View <a href="https://frontenddevelopment.tech/category/components/">additional components here</a>.
   </p>
   <div view-components [ngStyle]="{ display: componentSlider ? 'grid' : 'block' }">
     <button type="button" (click)="previous()" *ngIf="componentSlider">Previous</button>

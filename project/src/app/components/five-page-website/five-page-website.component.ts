@@ -14,6 +14,6 @@ export class FivePageWebsiteComponent {
   constructor(@Inject(DOCUMENT) private _document: Document) {}
 
   goToURL() {
-    // this._document.location.href = "https://frontenddevelopment.tech/wordpress-website/";
+    this._document.location.href = "https://frontenddevelopment.tech/five-page-website/";
   }
 }

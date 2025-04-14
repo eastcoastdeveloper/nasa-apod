@@ -1,5 +1,6 @@
+import { DOCUMENT } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
-import { Component, ElementRef, HostListener, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, HostListener, Inject, OnInit, ViewChild } from "@angular/core";
 import { Subject, takeUntil } from "rxjs";
 import { Movie } from "src/app/interfaces/omdb-payload";
 import { LocalStorageService } from "src/app/services/local-storage.service";
@@ -19,6 +20,8 @@ export class OmdbComponent implements OnInit {
   private key = "&apikey=2a8aca86";
   protected dataArr: any = [];
   localStorageObject: Movie[] = [];
+  titleQuery?: string;
+  yearQuery?: string;
   layout = "inline";
   currentMovie = 0;
   lightbox = false;
@@ -26,7 +29,16 @@ export class OmdbComponent implements OnInit {
   windowWidth: number;
   menuOpen: boolean = false;
 
-  constructor(private _http: HttpClient, private _localStorageService: LocalStorageService) {
+  // prettier-ignore
+  randomMovies: string[] = [
+    "Before Sunrise", "Reservoir Dogs", "Groundhog Day", "Paddington", "Amélie", "Brokeback Mountain", "Donnie Darko", "Black Panther", "The Godfather",
+    "The Shawshank Redemption", "The Empire Strikes Back", "Titanic", "Shiri", "The Lord of the Rings", "Mad Max 2", "Die Hard", "Pinnochio",
+    "Man with a Movie Camera", "Mirror", "Viridiana", "The Executioner", "Anatha Rathiriya", "Pura Handa Kaluwara", "Close Up", "The Commitments",
+    "The Quiet Girl", "Giv'at Halfon Eina Ona", "Avanti Popolo", "Bicycle Thieves", "The Phantom Carriage", "Persona", "Rocky", "Superman", "The Dark Knight",
+    "Himala", "Inception", "Avatar", "Pulp Fiction", "The Matrix", "Forrest Gump", "Jurrasic Park"
+  ];
+
+  constructor(private _http: HttpClient, private _localStorageService: LocalStorageService, @Inject(DOCUMENT) private _document: Document) {
     this.windowWidth = window.innerWidth;
   }
 
@@ -39,33 +51,87 @@ export class OmdbComponent implements OnInit {
     this.isThereStorage();
   }
 
+  navigateToHome() {
+    this._document.location.href = "https://frontenddevelopment.tech/";
+  }
+
   isThereStorage() {
     const storage = this._localStorageService.getData("omdb");
     if (storage != "") {
       const parsed = JSON.parse(storage);
       this.dataArr = parsed[0];
+    } else {
+      this.generateMovies();
     }
+    this.removeDuplicates();
+    console.log(this.dataArr);
   }
 
-  // Return all episodes by using just the "Season" parameter:
-  // http://www.omdbapi.com/?t=Game of Thrones&Season=1
-  queryOne: string = "?t=Game of Thrones&Season=1";
+  removeDuplicates() {
+    // Used as index in the modified string
+    let result = "";
+    let seen = new Set();
 
-  // Season+Episode search parameters added:
-  // http://www.omdbapi.com/?t=Game of Thrones&Season=1&Episode=1
-  queryTwo: string = "?t=Game of Thrones&Season=1&Episode=2";
+    // Traverse through all characters
+    for (let i = 0; i < this.dataArr.length; i++) {
+      let char = this.dataArr[i];
 
-  titleQuery: string = "?t=The Godfather";
-  yearQuery?: string;
-  // //queryThree:string = '?t=The Godfather&plot=short';
-  // //queryThree:string = '?t=The Godfather&y=1974';
+      // Check if s[i] is present before it
+      if (!seen.has(char)) {
+        result += char;
+        seen.add(char);
+      }
+    }
 
-  fetchResults() {
-    this.titleQuery = this.title!.nativeElement.value;
-    this.yearQuery = this.year!.nativeElement.value;
+    return result;
+  }
+
+  generateMovies() {
+    const randomMovies = this.getRandomMovies(8);
+    Promise.all(randomMovies.map((movie: string) => this.fetchMultipleFlicks(movie)))
+      .then((results) => {
+        console.log(results);
+      })
+      .catch((error) => {
+        console.error("Error fetching movies:", error);
+      });
+  }
+
+  // Helper function to get 8 random movies
+  getRandomMovies(count: number) {
+    const shuffledMovies = this.randomMovies.sort(() => 0.5 - Math.random());
+    return shuffledMovies.slice(0, count);
+  }
+
+  // prettier-ignore
+  fetchMultipleFlicks(movie: string) {
+    this._http.get<Movie>(this.baseUrl + movie + this.key).pipe(takeUntil(this.unsubscribe$))
+      .subscribe((data: any) => {
+        if (data.hasOwnProperty("Title")) {
+          this.movieNotFound = false;
+          this.dataArr.unshift(data);
+          this.localStorageObject.push(this.dataArr);
+          this._localStorageService.saveData("omdb", JSON.stringify(this.localStorageObject));
+        } else {
+          this.movieNotFound = true;
+          setTimeout(() => {
+            this.movieNotFound = false;
+          }, 5000);
+        }
+      });
+  }
+
+  fetchResults(movie?: string, year?: number) {
+    if (this.titleQuery) {
+      movie = this.title!.nativeElement.value;
+    }
+
+    if (this.year) {
+      year = this.yearQuery = this.year!.nativeElement.value;
+    }
 
     this._http
-      .get<Movie>(this.baseUrl + this.titleQuery + "&y=" + this.yearQuery + this.key)
+      .get<Movie>(this.baseUrl + movie + "&y=" + year + this.key)
       .pipe(takeUntil(this.unsubscribe$))
       .subscribe((data: any) => {
         if (data.hasOwnProperty("Title")) {
@@ -83,15 +149,12 @@ export class OmdbComponent implements OnInit {
 
     this.title!.nativeElement.value = "";
     this.year!.nativeElement.value = "";
+    this.removeDuplicates();
   }
 
   previousFlick() {
     this.currentMovie > 0 ? this.currentMovie-- : "";
   }
-
-  // toggleMenu(e: any) {
-  //   this.menuOpen = e;
-  // }
 
   nextFlick() {
     this.dataArr.length > this.currentMovie ? this.currentMovie++ : "";

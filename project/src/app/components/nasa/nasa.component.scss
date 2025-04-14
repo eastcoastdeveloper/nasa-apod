@@ -4,11 +4,12 @@ $fontFamily: Arial, Helvetica, sans-serif;
 
 #nasa-pod {
   border: 1px solid vars.$darkBlue;
+  box-shadow: 0px 0px 10px rgba(50, 50, 50, 0.17);
   position: relative;
   border-radius: 6px;
   overflow: hidden;
   height: calc(100vh - 125px);
-  max-width: 1000px;
+  max-width: 1080px;
   margin: 20px auto;
 
   .back-btn-message {
@@ -44,7 +45,7 @@ $fontFamily: Arial, Helvetica, sans-serif;
     grid-template-columns: auto 100px;
     align-items: center;
     font: normal 0.9em sans-serif;
-    background-color: vars.$midnightBlue;
+    background-color: vars.$darkBlue;
     border-top-right-radius: 5px;
     border-top-left-radius: 5px;
     color: vars.$white;

@@ -3,11 +3,11 @@
 #services {
   max-width: 1080px;
   background-color: vars.$white;
-  margin: 20px auto 0 auto;
+  margin: 20px auto 60px auto;
   box-shadow: 0px 0px 10px rgba(50, 50, 50, 0.17);
   border-radius: 6px;
   overflow: hidden;
-  padding-bottom: 30px;
+  padding-bottom: 20px;
 
   [select-service] {
     display: flex;
@@ -24,10 +24,10 @@
 
     > a {
       font-family: "Open Sans", Helvetica, Arial, sans-serif;
-      font-size: 14px;
+      font-size: 12px;
       display: inline-block;
       font-weight: 700;
-      padding: 13.25px 20px;
+      padding: 13.25px 15px;
       outline: none;
       border: none;
       background-color: vars.$darkBlue;
@@ -68,8 +68,8 @@
 
   .simple {
     display: grid;
-    grid-template-columns: repeat(4, 175px);
-    margin: 0 auto;
+    grid-template-columns: repeat(3, calc(33.3% - 14px));
+    margin: 0 20px 5px 20px;
     grid-gap: 20px;
     justify-content: center;
     text-align: center;
@@ -93,16 +93,11 @@
         }
       }
     }
-
-    > div:nth-child(10) {
-      grid-column: auto / span 2;
-    }
   }
 
   .descriptive {
     max-width: 750px;
-    margin: 0 auto;
-    padding-bottom: 20px;
+    margin: 0 auto 10px auto;
 
     [service-item]:not(:last-child) {
       margin-bottom: 25px;
@@ -118,7 +113,7 @@
 
   .accordion {
     max-width: 750px;
-    margin: 0 auto 20px auto;
+    margin: 0 auto 10px auto;
     border-radius: 5px;
     overflow: hidden;
     border: 1px solid vars.$darkBlue;
@@ -131,9 +126,9 @@
     }
   }
 
-  .slider {
+  .carousel {
     max-width: 750px;
-    margin: 0 auto 20px auto;
+    margin: 0 auto 10px auto;
     overflow: hidden;
 
     .slides {
@@ -155,18 +150,27 @@
 
 @media screen and (max-width: 1100px) {
   #services {
-    margin: 20px 20px 0 20px;
+    margin: 20px 20px 60px 20px;
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 850px) {
   #services {
-    margin: 25px 20px 0 20px;
+    padding-bottom: 10px;
 
-    .simple {
-      grid-template-columns: repeat(3, 170px);
-      margin: 0 auto 20px 0;
-      grid-gap: 10px;
+    header {
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .descriptive {
+      margin-bottom: 15px;
+    }
+
+    .accordion,
+    .carousel,
+    .descriptive {
+      width: calc(100% - 40px);
     }
   }
 }
@@ -174,26 +178,82 @@
 @media screen and (max-width: 600px) {
   #services {
     [layout-buttons] {
+      a {
+        border: none;
+      }
+    }
+  }
+  header {
+    position: relative;
+
+    span {
+      text-align: center;
+    }
+  }
+
+  #services {
+    padding-bottom: 45px;
+    background-color: unset;
+    overflow: unset;
+    box-shadow: none;
+    margin: 0;
+
+    .carousel {
+      margin-bottom: 0;
+      padding: 0 20px 20px 20px;
+
+      .slides {
+        overflow: hidden;
+      }
+    }
+
+    .accordion {
+      padding: 0;
+      margin-bottom: 20px;
+
+      // > section {
+      //   > div {
+      //     border: none;
+      //   }
+      // }
+    }
+
+    [layout-buttons] {
       display: grid;
       justify-content: center;
       grid-template-columns: repeat(4, 1fr);
+      transform: translateY(-1px);
 
       > a {
-        padding: 13.25px 10px;
+        padding: 10px;
+        font-size: 14px;
         text-align: center;
       }
     }
+
+    [select-service] {
+      margin: 10px 0 15px 0;
+    }
     .simple {
       grid-template-columns: repeat(2, calc(50% - 5px));
+      margin-bottom: 20px;
       padding: 0 15px;
 
-      > div:nth-child(10) {
-        grid-column: unset;
+      > div:last-child {
+        grid-column: span 2;
       }
+    }
+  }
 
-      > div:nth-child(11) {
-        grid-column: auto / span 2;
-      }
+  footer {
+    position: fixed;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  #services {
+    [layout-buttons] {
+      grid-template-columns: repeat(2, 50%);
     }
   }
 }
@@ -203,16 +263,12 @@
     .simple {
       display: block;
 
-      > div:nth-child(10) {
-        grid-column: unset;
-      }
-
-      > div:nth-child(11) {
-        grid-column: unset;
-      }
-
       > div:not(:last-child) {
         margin-bottom: 20px;
+      }
+
+      > div:last-child {
+        grid-column: auto;
       }
     }
   }
