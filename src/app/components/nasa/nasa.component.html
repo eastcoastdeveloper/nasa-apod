@@ -1,0 +1,78 @@
+<div id="nasa-pod" class="element-shadow">
+  <header>
+    <span (click)="navigateToHome()">Web Development Unlimited</span>
+  </header>
+
+  <app-main-navigation></app-main-navigation>
+
+  <div class="item-details">
+    <p>{{ formatTitle(title!) }}</p>
+    <p>{{ fullDate }}</p>
+  </div>
+
+  <main [ngClass]="randomize && 1100 > windowWidth ? 'gallery-wrapper' : ''">
+    <div>
+      <div class="column-one" [ngStyle]="{ display: windowWidth > 1100 ? 'flex' : 'block' }">
+        <!-- Desktop Select Date & Randomize Buttons -->
+        <div *ngIf="1100 > windowWidth" [ngClass]="!randomize ? 'three-column' : 'two-column'" class="date-or-randomize">
+          <span class="select-date" [ngClass]="{ 'random-option-active': !randomize }" (click)="randomize ? selectDate() : null">Select Date</span>
+          <span class="date-picker" *ngIf="!randomize"><app-date-picker (date)="updateDate($event)"></app-date-picker></span>
+          <span class="randomize" [ngClass]="{ 'random-option-active': randomize }" (click)="generateRandomMedia()">Randomize</span>
+        </div>
+
+        <!-- Gallery -->
+        <div *ngIf="randomize" class="gallery">
+          <div *ngIf="randomArray" class="active-image">
+            <img [src]="randomArray[activeGalleryIndex].url" />
+          </div>
+          <div class="thumbs-wrapper" [ngStyle]="{ 'grid-template-columns': 'repeat(' + randomArray.length + ', 100px)' }">
+            <div *ngFor="let item of randomArray; let i = index" (click)="selectNewGalleryImage(i)" class="thumb">
+              <img *ngIf="item.media_type === 'image'" [src]="item.url" class="gallery-image" />`
+            </div>
+          </div>
+
+          <!-- Single Image Description All Screen Sizes -->
+          <p *ngIf="!randomize">{{ description }}</p>
+
+          <!-- Gallery Description Mobile -->
+          <p *ngIf="randomize && windowWidth <= 1100" class="description">{{ randomArray[activeGalleryIndex].explanation }}</p>
+        </div>
+
+        <!-- Video All Screen Sizes -->
+        <div *ngIf="mediaType === 'video' && !randomize" class="video">
+          <iframe *ngIf="!videoError" [src]="getTrustedUrl(videoURL)"></iframe>
+          <p *ngIf="videoError">Invalid Video. Please try again</p>
+        </div>
+
+        <!-- Single Image All Screen Sizes -->
+        <img *ngIf="mediaType === 'image' && !randomize" class="single-image" [src]="hdUrl" />
+
+        <div *ngIf="mediaType === 'other'" class="mediaType-other">Hmmm. I guess everyone was in outer space on this day.</div>
+      </div>
+    </div>
+
+    <div class="column-two">
+      <div *ngIf="windowWidth > 1100" class="date-or-randomize">
+        <span [ngClass]="{ 'random-option-active': !randomize }" (click)="randomize ? selectDate() : null">Select Date</span>
+        <span [ngClass]="{ 'random-option-active': randomize }" (click)="generateRandomMedia()">Randomize</span>
+      </div>
+
+      <!-- Single Image Date Picker and Description -->
+      <div *ngIf="!randomize" desktop-single-img-datepicker>
+        <app-date-picker (date)="updateDate($event)" *ngIf="windowWidth > 1100"></app-date-picker>
+        <div *ngIf="mediaType != 'other'" class="sidebar-single-image">
+          <p class="description">{{ description }}</p>
+        </div>
+      </div>
+
+      <!-- Gallery Description Tablet -->
+      <div *ngIf="randomize && windowWidth > 1100" class="sidebar">
+        <p class="description">{{ randomArray[activeGalleryIndex].explanation }}</p>
+      </div>
+    </div>
+  </main>
+
+  <div *ngIf="loading" class="loader"></div>
+
+  <app-footer></app-footer>
+</div>

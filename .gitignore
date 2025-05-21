@@ -122,3 +122,4 @@ Dockerfile
 
 # Custom files and directories
 # Add any additional files or directories specific to your projects here
+node_modules

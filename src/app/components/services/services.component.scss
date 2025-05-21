@@ -1,0 +1,191 @@
+@use "../../styles/colors.scss" as vars;
+
+#services {
+  [select-service] {
+    display: flex;
+    justify-content: center;
+    grid-column-gap: 15px;
+    margin: 25px 0 20px 0;
+  }
+
+  button {
+    font: normal 0.9em sans-serif;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    padding: 4px 8px;
+    background-color: vars.$chevyBlue;
+    color: vars.$white;
+    border-radius: 4px;
+    transition: all 0.5s;
+  }
+  button:hover,
+  .active {
+    background-color: vars.$darkBlue;
+    color: vars.$white;
+  }
+
+  h1 {
+    font: bold 1.5rem sans-serif;
+    text-align: center;
+    color: vars.$midnightBlue;
+    margin: 0;
+  }
+
+  .simple {
+    display: grid;
+    grid-template-columns: repeat(3, calc(33.3% - 14px));
+    margin: 0 20px 5px 20px;
+    grid-gap: 20px;
+    justify-content: center;
+    text-align: center;
+    > div {
+      border: 1px solid vars.$darkBlue;
+      background-color: vars.$white;
+      cursor: pointer;
+      border-radius: 6px;
+      h3 {
+        font: normal 1em sans-serif;
+        background-color: vars.$midnightBlue;
+        color: vars.$white;
+        margin: 0 0 10px 0;
+        padding: 5px 0;
+      }
+      [item-wrapper] {
+        margin: 0 auto 5px auto;
+        width: 80px;
+        svg {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .descriptive {
+    max-width: 750px;
+    margin: 0 auto 10px auto;
+
+    [service-item]:not(:last-child) {
+      margin-bottom: 25px;
+    }
+
+    [service-item] {
+      border: 1px solid vars.$darkBlue;
+      border-radius: 5px;
+      overflow: hidden;
+      background-color: vars.$white;
+    }
+  }
+
+  .accordion {
+    max-width: 750px;
+    margin: 0 auto 25px auto;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid vars.$darkBlue;
+
+    section {
+      > div {
+        position: relative;
+
+        span {
+          transition: all 0.25s;
+          color: vars.$white;
+          position: absolute;
+          z-index: 1;
+          top: 15px;
+          font-size: 13px;
+          display: block;
+          left: 8px;
+          width: 7px;
+          height: 7px;
+          border-top: 2px solid white;
+          border-right: 2px solid white;
+          transform: rotate(45deg);
+        }
+
+        .rotate-icon {
+          transform: rotate(134deg);
+          top: 13px;
+        }
+      }
+    }
+
+    section:not(:last-child) {
+      background-color: vars.$white;
+      > div {
+        border-bottom: 1px solid vars.$darkBlue;
+      }
+    }
+  }
+
+  .carousel {
+    max-width: 750px;
+    margin: 0 auto 10px auto;
+    overflow: hidden;
+
+    .slides {
+      border: 1px solid vars.$darkBlue;
+      border-radius: 5px;
+    }
+
+    .navigation {
+      > div {
+        display: grid;
+        grid-template-columns: repeat(2, 100px);
+        grid-column-gap: 15px;
+        justify-content: center;
+        margin-bottom: 15px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 850px) {
+  #services {
+    .descriptive {
+      margin-bottom: 15px;
+    }
+
+    .accordion,
+    .carousel,
+    .descriptive {
+      width: calc(100% - 40px);
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #services {
+    h1 {
+      font-size: 1em;
+    }
+    .carousel {
+      margin-bottom: 0;
+      padding: 0 20px 20px 20px;
+
+      .slides {
+        overflow: hidden;
+      }
+    }
+
+    .accordion {
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    [select-service] {
+      margin: 10px 0 15px 0;
+    }
+    .simple {
+      grid-template-columns: repeat(2, calc(50% - 5px));
+      margin-bottom: 20px;
+      padding: 0 15px;
+
+      > div:last-child {
+        grid-column: span 2;
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+@use "../../styles/colors.scss" as vars;
+
+.footer-three-column {
+  overflow: auto;
+}
+
+.footer-three-column > div {
+  width: 50%;
+  height: 105px;
+  float: left;
+  margin: 10px 0;
+}
+
+.footer-three-column .column-one {
+  position: relative;
+}
+
+#footer-cmpt {
+  padding: 10px 25px;
+  background: vars.$darkBlue;
+  .footer-three-column {
+    .column-one {
+      > div {
+        .copyright {
+          font-size: 0.75rem;
+          color: #999;
+          font-family: "Open Sans", Helvetica, Arial, sans-serif;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+.footer-three-column .column-two {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.footer-three-column .column-one > div {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
+.footer-three-column .column-one > div p {
+  margin-bottom: 10px;
+}
+
+.social-media {
+  display: flex;
+  border-radius: 5px;
+  grid-template-columns: repeat(3, 33.3%);
+  grid-column-gap: 15px;
+  width: 140px;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.social-media .icon {
+  width: 25px;
+}
+
+.social-media img {
+  width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  .footer-three-column {
+    overflow: unset;
+  }
+
+  .footer-three-column .column-one {
+    height: 75px;
+    float: none;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .footer-three-column > .column-two {
+    float: none;
+    width: auto;
+    height: 150px;
+  }
+
+  .home-pg-grid > div.bottom-row > div {
+    flex: 1;
+  }
+
+  .home-pg-grid > div:nth-child(3) {
+    justify-self: center;
+  }
+}
