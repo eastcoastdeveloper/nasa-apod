@@ -36,7 +36,7 @@
   .simple {
     display: grid;
     grid-template-columns: repeat(3, calc(33.3% - 14px));
-    margin: 0 20px 5px 20px;
+    margin: 0 20px 25px 20px;
     grid-gap: 20px;
     justify-content: center;
     text-align: center;
@@ -64,7 +64,7 @@
 
   .descriptive {
     max-width: 750px;
-    margin: 0 auto 10px auto;
+    margin: 0 auto 25px auto;
 
     [service-item]:not(:last-child) {
       margin-bottom: 25px;
@@ -122,7 +122,7 @@
 
   .carousel {
     max-width: 750px;
-    margin: 0 auto 10px auto;
+    margin: 0 auto 25px auto;
     overflow: hidden;
 
     .slides {
@@ -144,10 +144,6 @@
 
 @media screen and (max-width: 850px) {
   #services {
-    .descriptive {
-      margin-bottom: 15px;
-    }
-
     .accordion,
     .carousel,
     .descriptive {
@@ -162,29 +158,32 @@
       font-size: 1em;
     }
     .carousel {
-      margin-bottom: 0;
-      padding: 0 20px 20px 20px;
+      padding: 0 20px 0 20px;
 
       .slides {
         overflow: hidden;
       }
     }
 
-    .accordion {
-      padding: 0;
-      margin-bottom: 20px;
-    }
-
     [select-service] {
       margin: 10px 0 15px 0;
     }
     .simple {
-      grid-template-columns: repeat(2, calc(50% - 5px));
-      margin-bottom: 20px;
-      padding: 0 15px;
+      grid-template-columns: repeat(2, calc(50% - 10px));
 
       > div:last-child {
         grid-column: span 2;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  #services {
+    .simple {
+      display: block;
+      > div:not(:last-child) {
+        margin-bottom: 20px;
       }
     }
   }

@@ -1,6 +1,6 @@
-import { DOCUMENT, PlatformLocation } from "@angular/common";
+import { DOCUMENT } from "@angular/common";
 import { AfterViewInit, Component, ElementRef, EventEmitter, HostListener, Inject, OnInit, Output, ViewChild } from "@angular/core";
-import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
+import { ActivatedRoute } from "@angular/router";
 import { Subject } from "rxjs";
 import { NasaInterface } from "src/app/interfaces/nasa.interface";
 import { NasaSearchService } from "src/app/services/nasa.service";
@@ -37,23 +37,8 @@ export class DatePickerComponent implements OnInit, AfterViewInit {
   windowWidth?: number;
   mediaType?: string;
 
-  constructor(
-    @Inject(DOCUMENT) private _document: Document,
-    private _nasaService: NasaSearchService,
-    private _activatedRoute: ActivatedRoute,
-    private _platformLocation: PlatformLocation,
-    private _router: Router
-  ) {
+  constructor(@Inject(DOCUMENT) private _document: Document, private _nasaService: NasaSearchService, private _activatedRoute: ActivatedRoute) {
     this.windowWidth = window.innerWidth;
-
-    _platformLocation.onPopState(() => {
-      this.calendarVisible = false;
-      _router.events.subscribe((e) => {
-        if (e instanceof NavigationEnd) {
-          this.processParams();
-        }
-      });
-    });
   }
 
   @HostListener("window:resize", ["$event.target.innerWidth"])
@@ -149,7 +134,6 @@ export class DatePickerComponent implements OnInit, AfterViewInit {
           this.mediaType = val.media_type;
           const title = val.title;
           this._nasaService.mediaSource$.next(this.dataObject);
-          this._nasaService.navigateToRoute(this.monthIndex, this.currentDay, this.year);
           const url = val.url;
           this.date.emit({
             date: `${this.months[this.monthIndex]} ${this.currentDay}, ${this.year}`,

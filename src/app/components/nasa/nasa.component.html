@@ -12,7 +12,7 @@
 
   <main [ngClass]="randomize && 1100 > windowWidth ? 'gallery-wrapper' : ''">
     <div>
-      <div class="column-one" [ngStyle]="{ display: windowWidth > 1100 ? 'flex' : 'block' }">
+      <div class="column-one" [ngStyle]="{ display: windowWidth > 1100 ? 'flex' : null }">
         <!-- Desktop Select Date & Randomize Buttons -->
         <div *ngIf="1100 > windowWidth" [ngClass]="!randomize ? 'three-column' : 'two-column'" class="date-or-randomize">
           <span class="select-date" [ngClass]="{ 'random-option-active': !randomize }" (click)="randomize ? selectDate() : null">Select Date</span>

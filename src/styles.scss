@@ -96,3 +96,11 @@ header {
     min-height: unset;
   }
 }
+
+@media screen and (max-width: 530px) {
+  header {
+    span {
+      font-size: 18px;
+    }
+  }
+}

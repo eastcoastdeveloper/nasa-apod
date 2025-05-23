@@ -33,9 +33,9 @@
   </div>
   <div mobile-menu [ngStyle]="{ maxHeight: mobileMenu ? '143px' : '0' }" *ngIf="768 > windowWidth">
     <ul>
-      <li><a routerLink="/services">Services</a></li>
-      <li><a routerLink="/omdb-app">Movies App</a></li>
-      <li><a routerLink="/nasa-photo-of-the-day">NASA Photos App</a></li>
+      <li><a routerLinkActive="btnActive" routerLink="/services">Services</a></li>
+      <li><a routerLinkActive="btnActive" routerLink="/omdb-app">Movies App</a></li>
+      <li><a routerLinkActive="btnActive" routerLink="/nasa-photo-of-the-day">NASA Photos App</a></li>
     </ul>
   </div>
 </div>

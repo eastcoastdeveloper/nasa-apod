@@ -25,8 +25,6 @@ export class NasaSearchService implements OnDestroy {
 
   private localUrl = "https://api.nasa.gov/planetary/apod?api_key=lNDAlgsfTbQIuCybMOJaKKKdz5tEg1XYem5fydJm";
 
-  // private localUrl = "https://frontenddevelopment.tech/nasa/nasa-api-proxy.php";
-
   fetchData(year: number, month: number, day: number): Observable<any> {
     this.loadingStatus$.next(true);
     const date = `${year}-${month + 1}-${day}`;
@@ -57,15 +55,6 @@ export class NasaSearchService implements OnDestroy {
       }
     }
     this.randomSet$.next(res);
-  }
-
-  navigateToRoute(month: number, day: number, year: number) {
-    this.currentRoute = this._router.url;
-    this._router.navigate([this.currentRoute], {
-      queryParams: {
-        media: `${month + 1}-${day}-${year}`,
-      },
-    });
   }
 
   ngOnDestroy(): void {

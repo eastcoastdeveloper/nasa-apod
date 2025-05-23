@@ -39,7 +39,7 @@ export class MainNavigationComponent implements OnInit, OnDestroy {
   }
 
   setCurrentRoute() {
-    if (this._router.url === "/omdb-app") {
+    if (this._router.url.includes("/omdb-app")) {
       this.currentRoute = "omdb";
     }
 

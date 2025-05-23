@@ -128,10 +128,10 @@ $fontFamily: Arial, Helvetica, sans-serif;
         }
 
         .single-image {
-          max-width: 100%;
-          max-height: 70vh;
+          max-width: 90%;
+          margin: auto;
           display: block;
-          margin: 10px auto 0 auto;
+          max-height: 65vh;
           border-radius: 6px;
           border: 1px solid vars.$darkBlue;
           height: max-content;
@@ -141,6 +141,7 @@ $fontFamily: Arial, Helvetica, sans-serif;
           max-width: 770px;
           width: 100%;
           display: flex;
+          margin: auto;
           iframe {
             aspect-ratio: 16 / 9;
             width: 100%;
@@ -194,10 +195,8 @@ $fontFamily: Arial, Helvetica, sans-serif;
       }
 
       .sidebar-single-image {
-        // max-height: calc(100vh - 280px);
         font: normal 13px/18px sans-serif;
         overflow-y: auto;
-        margin-top: 10px;
         padding: 0 10px 25px 0;
 
         p {
@@ -250,6 +249,9 @@ $fontFamily: Arial, Helvetica, sans-serif;
         .column-one {
           height: 100%;
           width: calc(100% - 20px);
+          display: flex;
+          min-height: 600px;
+          margin: 0;
 
           .mediaType-other {
             position: absolute;
@@ -279,10 +281,16 @@ $fontFamily: Arial, Helvetica, sans-serif;
 
           .three-column {
             grid-template-columns: 100px 105px 95px;
+            position: absolute;
+            left: 0;
+            right: 0;
           }
 
           .two-column {
             grid-template-columns: repeat(2, 100px);
+            position: absolute;
+            left: 0;
+            right: 0;
           }
 
           .video {
@@ -293,15 +301,18 @@ $fontFamily: Arial, Helvetica, sans-serif;
           .single-image {
             max-height: 500px;
             width: auto;
+            max-width: 85%;
           }
           .gallery {
             grid-template-rows: auto 80px min-content;
-            height: calc(100vh - 110px);
+            height: unset;
             grid-row-gap: 10px;
+            margin: 10px 25px;
             .active-image {
               img {
-                max-height: 345px;
-                margin: 10px auto;
+                max-height: 60%;
+                max-width: 75%;
+                margin: 40px auto 10px auto;
               }
             }
             p {
@@ -336,9 +347,10 @@ $fontFamily: Arial, Helvetica, sans-serif;
     main {
       > div:first-child {
         .column-one {
-          min-height: auto;
+          width: 100%;
           .gallery {
             height: auto;
+            margin: 10px 0;
           }
         }
       }
@@ -364,6 +376,7 @@ $fontFamily: Arial, Helvetica, sans-serif;
         padding: 0 0 10px 0;
         .column-one {
           height: calc(100% - 20px);
+          min-height: 450px;
           margin: 0 auto;
           position: unset;
           .single-image {

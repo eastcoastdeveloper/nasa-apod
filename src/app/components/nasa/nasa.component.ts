@@ -1,8 +1,8 @@
-import { DOCUMENT, PlatformLocation } from "@angular/common";
-import { Component, ElementRef, HostListener, Inject, OnInit, ViewChild } from "@angular/core";
+import { DOCUMENT } from "@angular/common";
+import { Component, HostListener, Inject, OnInit } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
-import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
-import { filter, firstValueFrom, Subject, takeUntil } from "rxjs";
+import { Router } from "@angular/router";
+import { firstValueFrom, Subject, takeUntil } from "rxjs";
 import { NasaInterface } from "src/app/interfaces/nasa.interface";
 import { GlobalFeaturesService } from "src/app/services/global-features.service";
 import { NasaSearchService } from "src/app/services/nasa.service";
@@ -14,7 +14,6 @@ import { NasaSearchService } from "src/app/services/nasa.service";
   standalone: false,
 })
 export class NasaComponent implements OnInit {
-  @ViewChild("mainImage", { static: false }) mainImage?: ElementRef;
   windowWidth!: number;
   private unsubscribe$ = new Subject<void>();
   description?: string;
@@ -40,8 +39,6 @@ export class NasaComponent implements OnInit {
     private _router: Router,
     private _sanitizer: DomSanitizer,
     private _globalFeatures: GlobalFeaturesService,
-    private _activatedRoute: ActivatedRoute,
-    private _platformLocation: PlatformLocation,
     @Inject(DOCUMENT) private _document: Document
   ) {
     this.windowWidth = window.innerWidth;
@@ -51,36 +48,7 @@ export class NasaComponent implements OnInit {
       rootTag!.style.backgroundColor = "white";
       bodyTag!.style.minHeight = "auto";
     }
-
-    // BACK BUTTON
-    _platformLocation.onPopState(() => {
-      this._router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
-        // this.extractQueryParams();
-        console.log("back button fired");
-      });
-
-      // prettier-ignore
-      this._nasa.fetchData(this.year, this.month, this.day).pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
-          this.hdUrl = val.hdurl;
-          this.title = val.title;
-          this.description = val.explanation;
-          this.mediaType = val.media_type;
-        });
-    });
   }
-
-  // GET MONTH, DAY, & YEAR ON BACK BUTTON
-  // private extractQueryParams() {
-  //   this._activatedRoute.queryParams.subscribe((params) => {
-  //     const media = params["media"];
-  //     if (media) {
-  //       const [month, day, year] = media.split("-").map(Number);
-  //       this.month = month - 1;
-  //       this.day = day;
-  //       this.year = year;
-  //     }
-  //   });
-  // }
 
   @HostListener("window:resize", ["$event.target.innerWidth"])
   onResize(width: number) {
@@ -88,21 +56,6 @@ export class NasaComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const param = this._activatedRoute.snapshot.queryParamMap.get("media");
-    if (param) {
-      const [month, day, year] = param.split("-");
-      this.month = parseInt(month) - 1;
-      this.day = parseInt(day);
-      this.year = parseInt(year);
-      const currentDate = new Date();
-
-      if (this.day > currentDate.getDate() || this.month > currentDate.getMonth() - 1 || this.year > currentDate.getFullYear()) {
-        this.year = currentDate.getFullYear();
-        this.month = currentDate.getMonth();
-        this.day = currentDate.getDate() - 1;
-        this.currentRoute = this._activatedRoute.snapshot.routeConfig?.path;
-      }
-    }
     this.fetchAndNavigate();
 
     this._globalFeatures.currentWidth$.pipe(takeUntil(this.unsubscribe$)).subscribe((currentVal) => {
@@ -129,7 +82,7 @@ export class NasaComponent implements OnInit {
   }
 
   formatTitle(title: string) {
-    if (600 > this.windowWidth && title && title.length > 40) {
+    if (600 > this.windowWidth && title && title.length > 35) {
       const formatedTitle = title.substring(0, 35) + "...";
       return formatedTitle;
     } else {
@@ -162,21 +115,10 @@ export class NasaComponent implements OnInit {
     this.year = parseInt(year);
     this.fullDate = `${this.months[this.month]} ${this.day}, ${this.year}`;
     this.currentRoute = this._router.url;
-    this._router.navigate([this.currentRoute], {
-      queryParams: {
-        media: `${this.month + 1}-${this.day}-${this.year}`,
-      },
-    });
   }
 
   selectDate() {
     this.randomize = false;
-    const param = this._activatedRoute.snapshot.queryParamMap.get("media");
-    const [month, day, year] = param!.split("-");
-    this.month = parseInt(month);
-    this.day = parseInt(day);
-    this.year = parseInt(year);
-
     this.filterDateFromParam();
   }
 
@@ -206,7 +148,6 @@ export class NasaComponent implements OnInit {
       this.title = val.title;
       this.description = val.explanation;
       this.mediaType = val.media_type;
-      this._nasa.navigateToRoute(this.month, this.day, this.year);
     });
   }
 

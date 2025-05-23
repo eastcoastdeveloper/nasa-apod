@@ -48,7 +48,7 @@
         font-size: 1rem;
         font-family: "Open Sans", Helvetica, Arial, sans-serif;
         font-weight: 600;
-        padding: 20px 0 20px 15px;
+        padding: 20px 0 20px 0;
         margin: 0;
 
         li {
@@ -58,7 +58,7 @@
             color: vars.$white;
             display: block;
             padding: 5px 10px;
-            margin: 2px 5px;
+            margin: 2px 0;
           }
         }
       }
