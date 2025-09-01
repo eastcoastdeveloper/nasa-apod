@@ -14,8 +14,6 @@ body {
   background-color: rgba(212, 240, 252, 0.3);
 }
 
-#services,
-#movies-app,
 #nasa-pod {
   max-width: 1080px;
   width: 95%;
@@ -39,44 +37,7 @@ body {
   color: vars.$darkBlue;
 }
 
-.ngx-pagination .current {
-  background-color: vars.$chevyBlue !important;
-}
-
-.emphasize {
-  font-style: italic;
-}
-
-footer {
-  background-color: vars.$darkBlue;
-  color: vars.$white;
-  font: normal 0.8em sans-serif;
-  padding: 10px;
-  text-align: center;
-  position: fixed;
-  width: 100%;
-  bottom: 0;
-  box-sizing: border-box;
-}
-
-header {
-  padding: 0 25px;
-  span {
-    color: vars.$darkBlue;
-    font-size: 2rem;
-    font-weight: 700;
-    font-family: "Open Sans", Helvetica, Arial, sans-serif;
-    text-transform: uppercase;
-    display: block;
-    text-align: center;
-    padding: 25px 0;
-    line-height: 1;
-  }
-}
-
 @media screen and (max-width: 900px) {
-  #services,
-  #movies-app,
   #nasa-pod {
     margin: 10px 15px 20px 15px;
     width: calc(100% - 30px);

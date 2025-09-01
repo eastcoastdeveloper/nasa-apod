@@ -16,6 +16,7 @@ import { NasaSearchService } from "src/app/services/nasa.service";
 export class NasaComponent implements OnInit {
   windowWidth!: number;
   private unsubscribe$ = new Subject<void>();
+  apiError: boolean = false;
   description?: string;
   loading: boolean = false;
   currentRoute?: string;
@@ -77,19 +78,6 @@ export class NasaComponent implements OnInit {
     });
   }
 
-  navigateToHome() {
-    this._document.location.href = "https://frontenddevelopment.tech/";
-  }
-
-  formatTitle(title: string) {
-    if (600 > this.windowWidth && title && title.length > 35) {
-      const formatedTitle = title.substring(0, 35) + "...";
-      return formatedTitle;
-    } else {
-      return title;
-    }
-  }
-
   getTrustedUrl(url: string): SafeResourceUrl {
     return this._sanitizer.bypassSecurityTrustResourceUrl(url);
   }
@@ -142,16 +130,29 @@ export class NasaComponent implements OnInit {
   }
 
   fetchAndNavigate() {
-    // prettier-ignore
-    this._nasa.fetchData(this.year, this.month, this.day).pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
-      this.hdUrl = val.hdurl;
-      this.title = val.title;
-      this.description = val.explanation;
-      this.mediaType = val.media_type;
-    });
+    this._nasa
+      .fetchData(this.year, this.month, this.day)
+      .pipe(takeUntil(this.unsubscribe$))
+      .subscribe({
+        next: (val) => {
+          this.apiError = false;
+          this.hdUrl = val.hdurl;
+          this.title = val.title;
+          this.description = val.explanation;
+          this.mediaType = val.media_type;
+        },
+        error: () => {
+          this.apiError = true;
+          this.loading = false;
+        },
+        complete: () => {
+          console.log("NASA data fetch completed");
+        },
+      });
   }
 
   updateDate(e: any) {
+    console.log(e);
     const obj = e;
     this.fullDate = obj.date;
     this.mediaType = obj.type;

@@ -1,8 +1,6 @@
 import { NgModule } from "@angular/core";
 import { PreloadAllModules, RouterModule, Routes } from "@angular/router";
 import { NasaComponent } from "./components/nasa/nasa.component";
-import { OmdbComponent } from "./components/omdb/omdb.component";
-import { ServicesComponent } from "./components/services/services.component";
 
 const routes: Routes = [
   { path: "", redirectTo: "services", pathMatch: "full" },
@@ -11,20 +9,12 @@ const routes: Routes = [
     component: NasaComponent,
   },
   {
-    path: "omdb-app",
-    component: OmdbComponent,
-  },
-  {
-    path: "services",
-    component: ServicesComponent,
-  },
-  {
     path: "**",
     redirectTo: "nasa-photo-of-the-day",
   },
 ];
 
-export const routingComponents = [NasaComponent, OmdbComponent, ServicesComponent];
+export const routingComponents = [NasaComponent];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })],

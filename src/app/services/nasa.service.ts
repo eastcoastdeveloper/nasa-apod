@@ -23,7 +23,7 @@ export class NasaSearchService implements OnDestroy {
 
   constructor(private _http: HttpClient, private _router: Router) {}
 
-  private localUrl = "https://api.nasa.gov/planetary/apod?api_key=lNDAlgsfTbQIuCybMOJaKKKdz5tEg1XYem5fydJm";
+  private localUrl = "https://api.nasa.gov/planetary/apod?api_key=YOUR_API_KEY";
 
   fetchData(year: number, month: number, day: number): Observable<any> {
     this.loadingStatus$.next(true);

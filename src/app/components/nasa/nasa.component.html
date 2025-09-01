@@ -1,15 +1,4 @@
 <div id="nasa-pod" class="element-shadow">
-  <header>
-    <span (click)="navigateToHome()">Web Development Unlimited</span>
-  </header>
-
-  <app-main-navigation></app-main-navigation>
-
-  <div class="item-details">
-    <p>{{ formatTitle(title!) }}</p>
-    <p>{{ fullDate }}</p>
-  </div>
-
   <main [ngClass]="randomize && 1100 > windowWidth ? 'gallery-wrapper' : ''">
     <div>
       <div class="column-one" [ngStyle]="{ display: windowWidth > 1100 ? 'flex' : null }">
@@ -18,6 +7,10 @@
           <span class="select-date" [ngClass]="{ 'random-option-active': !randomize }" (click)="randomize ? selectDate() : null">Select Date</span>
           <span class="date-picker" *ngIf="!randomize"><app-date-picker (date)="updateDate($event)"></app-date-picker></span>
           <span class="randomize" [ngClass]="{ 'random-option-active': randomize }" (click)="generateRandomMedia()">Randomize</span>
+        </div>
+
+        <div *ngIf="apiError" class="api-error">
+          <p>Error loading data from NASA. Please try again later.</p>
         </div>
 
         <!-- Gallery -->
@@ -73,6 +66,4 @@
   </main>
 
   <div *ngIf="loading" class="loader"></div>
-
-  <app-footer></app-footer>
 </div>

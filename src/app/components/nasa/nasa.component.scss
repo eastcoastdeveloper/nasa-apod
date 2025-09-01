@@ -3,57 +3,9 @@ $fontFamily: Arial, Helvetica, sans-serif;
 @use "../../styles/colors.scss" as vars;
 
 #nasa-pod {
-  .back-btn-message {
-    position: absolute;
-    background-color: vars.$warningRed;
-    color: vars.$white;
-    top: -30px;
-    font: normal 14px sans-serif;
-    transition: top 0.25s;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    text-align: center;
-    width: 250px;
-    padding: 3px 0 4px 0;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-  }
-
-  @keyframes showMessage {
-    0%,
-    100% {
-      top: -30px;
-    }
-    10%,
-    90% {
-      top: 0;
-    }
-  }
-
-  .item-details {
-    display: grid;
-    grid-template-columns: auto 100px;
-    align-items: center;
-    font: normal 0.9em sans-serif;
-    color: vars.$midnightBlue;
-    padding: 5px 15px;
-    overflow: auto;
-
-    p {
-      margin: 0;
-      white-space: nowrap;
-      transition: opacity 0.5s;
-    }
-
-    p:first-child {
-      float: left;
-    }
-
-    p:last-child {
-      float: right;
-      text-align: right;
-    }
+  .api-error {
+    margin: auto;
+    font: bold 15px sans-serif;
   }
 
   main {
@@ -360,10 +312,6 @@ $fontFamily: Arial, Helvetica, sans-serif;
 
 @media screen and (max-width: 600px) {
   #nasa-pod {
-    .item-details {
-      border-radius: 0;
-    }
-
     main {
       grid-template-rows: max-content;
       height: auto;
@@ -403,23 +351,6 @@ $fontFamily: Arial, Helvetica, sans-serif;
     }
     .gallery-wrapper {
       grid-template-rows: auto;
-    }
-    .back-btn-message {
-      padding: 16px 0;
-      border-radius: unset;
-      width: 100%;
-      top: -50px;
-    }
-
-    @keyframes displayMessage {
-      0%,
-      100% {
-        top: -50px;
-      }
-      10%,
-      90% {
-        top: 0;
-      }
     }
   }
 }

@@ -19,7 +19,8 @@ export class DatePickerComponent implements OnInit, AfterViewInit {
   weekdays: string[] = ["S", "M", "T", "W", "T", "F", "S"];
   months: string[] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   years: number[] = [
-    2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+    1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020,
+    2021, 2022, 2023, 2024, 2025,
   ];
   currentDay: any = this.d.getDate();
   monthIndex: any = this.d.getMonth();
@@ -78,6 +79,7 @@ export class DatePickerComponent implements OnInit, AfterViewInit {
     this.daySpan = [];
     let dayIndex = 1,
       emptyCells = 0;
+
     // 7 * 6 = 42 (MAX NUMBER OF CELLS)
     for (let i = 0; i < 42; i++) {
       if (firstDayOfMonth > i) emptyCells++;
